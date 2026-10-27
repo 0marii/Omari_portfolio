@@ -5,19 +5,21 @@
     <base href="/games/">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="theme-color" content="#0E0E10" />
+    <meta name="color-scheme" content="dark" />
     <meta name="description"
         content="M.GAMES by Mohammed Al-Omari — Play 13 free browser games: Wordle, Snake, Tetris, 2048, Tower Build, Connect 4, Flappy Bird, Memory, Tic-Tac-Toe, Space Shooter, Whack-a-Mole, Pong, Dice Wars. Vanilla JS, zero ads." />
     <meta name="author" content="Mohammed Al-Omari" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://mohammedalomari.dev/games/" />
+    <link rel="canonical" href="https://omari.vercel.app/games/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mohammedalomari.dev/games/" />
+    <meta property="og:url" content="https://omari.vercel.app/games/" />
     <meta property="og:title" content="M.GAMES — 13 Free Browser Games" />
     <meta property="og:description"
         content="Play Tower Build, Connect 4, Wordle, Tetris, Snake, Space Shooter, and more. Vanilla JS. No ads." />
-    <meta property="og:image" content="https://mohammedalomari.dev/Images/og-image.png" />
+    <meta property="og:image" content="https://omari.vercel.app/Images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
@@ -34,20 +36,16 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "M.GAMES",
-    "url": "https://mohammedalomari.dev/games/",
+    "url": "https://omari.vercel.app/games/",
     "description": "Free browser games built with Vanilla JS by Mohammed Al-Omari",
     "author": { "@type": "Person", "name": "Mohammed Al-Omari" }
   }
   </script>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
 
@@ -58,64 +56,33 @@
 
 <body>
 
-    <!-- Loader -->
-    <div class="g-loader" id="gLoader" aria-hidden="true">
-        <div class="g-loader__text">M.GAMES</div>
-    </div>
-
-    <!-- Background FX -->
-    <div class="g-noise" aria-hidden="true"></div>
-    <div class="g-mesh" aria-hidden="true"></div>
-
-    <!-- Header -->
     <header class="g-header">
         <nav class="g-nav g-container">
             <a href="index.html" class="g-brand" aria-label="M.GAMES Home">
                 <span class="g-brand__logo">M<span class="g-brand__dot">.</span>GAMES</span>
             </a>
             <ul class="g-nav__links" role="list">
-                <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="#catalog">Games</a></li>
-                <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-github"></i> GitHub
-                    </a></li>
+                <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
-            <a href="../index.html" class="g-back-link">
-                <i class="fa-solid fa-arrow-left"></i> Portfolio
-            </a>
+            <a href="../index.html" class="g-back-link">← Portfolio</a>
         </nav>
     </header>
 
     <main>
 
-        <!-- HERO -->
         <section class="g-hero">
             <div class="g-container">
-                <div class="g-hero__badge">
-                    <span class="g-dot"></span> 13 Games · Zero Ads · Vanilla JS</div>
+                <p class="g-hero__badge">13 games · Vanilla JS · No ads</p>
                 <h1 class="g-hero__title">
-                    <span class="g-hero__title-line">Play.</span>
-                    <span class="g-hero__title-line g-grad">Build. Ship.</span>
+                    <span class="g-hero__title-line">M.GAMES</span>
+                    <span class="g-hero__title-line g-grad">Play. Build. Ship.</span>
                 </h1>
                 <p class="g-hero__sub">
-                    Browser games crafted from scratch — no frameworks, no shortcuts, no dark patterns.
-                    Just clean code and good gameplay.
+                    Browser games crafted from scratch — no frameworks, no shortcuts.
+                    Clean code and good gameplay by Mohammed Al-Omari.
                 </p>
-                <a href="#catalog" class="g-btn g-btn--primary">
-                    <i class="fa-solid fa-gamepad"></i> Browse All Games
-                </a>
-            </div>
-
-            <!-- Floating game icons -->
-            <div class="g-hero__floats" aria-hidden="true">
-                <div class="g-float g-float--1">🟩</div>
-                <div class="g-float g-float--2">🐍</div>
-                <div class="g-float g-float--3">🧱</div>
-                <div class="g-float g-float--4">🃏</div>
-                <div class="g-float g-float--5">🐦</div>
-                <div class="g-float g-float--6">⬛</div>
-                <div class="g-float g-float--7">🏓</div>
-                <div class="g-float g-float--8">❌</div>
+                <a href="#catalog" class="g-btn g-btn--primary">Browse games</a>
             </div>
         </section>
 
@@ -255,7 +222,7 @@
           <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Board</span></div>
           <div class="g-card__icon">🎲</div>
           <h3 class="g-card__title">Dice Wars</h3>
-          <p class="g-card__desc">Roll dice, conquer territories.</p>
+          <p class="g-card__desc">Best-of-5 dice duel against AI.</p>
           <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">Board</span></div>
           <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
         </a>
@@ -316,41 +283,20 @@
     <script>
         'use strict';
 
-        /* ── Loader ──────────────────────────────────────────────── */
-        window.addEventListener('load', () => {
-            const l = document.getElementById('gLoader');
-            setTimeout(() => { l.style.opacity = '0'; setTimeout(() => { if (l.parentNode) l.remove(); }, 400); }, 600);
-        });
-
-        /* ── Card reveal on scroll ───────────────────────────────── */
-        const allCards = document.querySelectorAll('.g-card, .g-about__stat');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const revealObs = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('visible');
+                revealObs.unobserve(e.target);
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
-        document.querySelectorAll('.g-card').forEach((c, i) => {
-            c.style.transitionDelay = (i * 0.07) + 's';
-            revealObs.observe(c);
-        });
-        document.querySelectorAll('.g-about__stat').forEach((c, i) => {
-            c.style.transitionDelay = (i * 0.1) + 's';
-            revealObs.observe(c);
+        document.querySelectorAll('.g-card, .g-about__stat').forEach((c) => {
+            if (reduced) c.classList.add('visible');
+            else revealObs.observe(c);
         });
 
-        /* ── Card glow (desktop) ─────────────────────────────────── */
-        if (window.matchMedia('(pointer: fine)').matches) {
-            document.querySelectorAll('.g-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const r = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-                    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-                });
-            });
-        }
-
-        /* ── Genre Filter — matching games move to front ─────────── */
         const filterBtns = document.querySelectorAll('.g-filter__btn');
         const grid = document.querySelector('.g-grid');
         const gameCards = Array.from(document.querySelectorAll('.g-card'));
@@ -364,148 +310,26 @@
                 if (aMatch === bMatch) return originalOrder.indexOf(a) - originalOrder.indexOf(b);
                 return aMatch ? -1 : 1;
             });
-
             sorted.forEach((card) => grid.appendChild(card));
-
-            sorted.forEach((card, i) => {
+            sorted.forEach((card) => {
                 const match = genre === 'all' || card.dataset.genre === genre;
-                card.style.transitionDelay = match ? (i * 0.05) + 's' : '0s';
-                card.style.opacity = match ? '' : '0.2';
-                card.style.transform = match ? '' : 'scale(0.95)';
+                card.style.opacity = match ? '' : '0.25';
                 card.style.pointerEvents = match ? '' : 'none';
             });
         }
 
-        filterBtns.forEach(btn => {
+        filterBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
+                filterBtns.forEach((b) => b.classList.remove('active'));
                 btn.classList.add('active');
                 applyGenreFilter(btn.dataset.filter);
             });
         });
-
-        /* ── Card click ripple ───────────────────────────────────── */
-        gameCards.forEach(card => {
-            card.addEventListener('click', (e) => {
-                const r = card.getBoundingClientRect();
-                const ripple = document.createElement('span');
-                ripple.style.cssText = `
-        position:absolute;border-radius:50%;pointer-events:none;
-        width:10px;height:10px;
-        left:${e.clientX - r.left - 5}px;top:${e.clientY - r.top - 5}px;
-        background:rgba(99,102,241,0.35);
-        animation:gRipple 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
-      `;
-                card.style.position = card.style.position || 'relative';
-                card.style.overflow = 'hidden';
-                card.appendChild(ripple);
-                ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-            });
-        });
-
-        /* ── Stat count-up ───────────────────────────────────────── */
-        const STATS = [13, 0, 0];
-        const statNums = document.querySelectorAll('.g-about__num');
-        const statsObs = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (!e.isIntersecting) return;
-                const idx = Array.from(statNums).indexOf(e.target);
-                const target = STATS[idx];
-                if (target === undefined || e.target.textContent === '∞') return;
-                statsObs.unobserve(e.target);
-                let start = null;
-                const dur = 1400;
-                const step = (ts) => {
-                    if (!start) start = ts;
-                    const p = Math.min((ts - start) / dur, 1);
-                    const ease = 1 - Math.pow(1 - p, 3);
-                    e.target.textContent = Math.round(target * ease);
-                    if (p < 1) requestAnimationFrame(step);
-                };
-                requestAnimationFrame(step);
-            });
-        }, { threshold: 0.5 });
-        statNums.forEach(n => { if (n.textContent !== '∞') statsObs.observe(n); });
-
-        /* ── Nav active link ─────────────────────────────────────── */
-        const catalog = document.getElementById('catalog');
-        if (catalog) {
-            const catObs = new IntersectionObserver((entries) => {
-                entries.forEach(e => {
-                    const link = document.querySelector('.g-nav__links a[href="#catalog"]');
-                    if (link) link.classList.toggle('active', e.isIntersecting);
-                });
-            }, { threshold: 0.3 });
-            catObs.observe(catalog);
-        }
-
-        /* ── Scroll progress bar ─────────────────────────────────── */
-        const prog = document.createElement('div');
-        prog.style.cssText = 'position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;background:linear-gradient(90deg,#6366f1,#ec4899);transform:scaleX(0);transform-origin:left;transition:transform 0.1s linear;box-shadow:0 0 8px rgba(99,102,241,0.6);';
-        prog.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(prog);
-        document.addEventListener('scroll', () => {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            prog.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-        }, { passive: true });
-
-        /* ── Back to top ─────────────────────────────────────────── */
-        const btt = document.createElement('button');
-        btt.setAttribute('aria-label', 'Back to top');
-        btt.style.cssText = 'position:fixed;bottom:2rem;right:2rem;z-index:500;width:44px;height:44px;border-radius:50%;background:var(--g-card);border:1px solid var(--g-border);color:var(--g-muted);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all 0.3s;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.4);';
-        btt.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>';
-        document.body.appendChild(btt);
-        document.addEventListener('scroll', () => {
-            const show = window.scrollY > 400;
-            btt.style.opacity = show ? '1' : '0';
-            btt.style.pointerEvents = show ? 'auto' : 'none';
-        }, { passive: true });
-        btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        btt.addEventListener('mouseenter', () => { btt.style.background = 'linear-gradient(135deg,#6366f1,#ec4899)'; btt.style.color = '#fff'; btt.style.borderColor = 'transparent'; btt.style.transform = 'translateY(-4px)'; });
-        btt.addEventListener('mouseleave', () => { btt.style.background = ''; btt.style.color = ''; btt.style.borderColor = ''; btt.style.transform = ''; });
-
-        /* ── Hero title letter hover ─────────────────────────────── */
-        const heroTitle = document.querySelector('.g-hero__title');
-        if (heroTitle) {
-            heroTitle.querySelectorAll('.g-hero__title-line').forEach(line => {
-                line.addEventListener('mouseenter', () => {
-                    line.style.transition = 'letter-spacing 0.3s ease';
-                    line.style.letterSpacing = '-0.02em';
-                });
-                line.addEventListener('mouseleave', () => {
-                    line.style.letterSpacing = '';
-                });
-            });
-        }
-
-        /* ── Footer social hover bounce ─────────────────────────── */
-        document.querySelectorAll('.g-footer__links a').forEach(a => {
-            a.addEventListener('mouseenter', () => {
-                a.style.transition = 'transform 0.2s';
-                a.style.transform = 'translateY(-3px)';
-            });
-            a.addEventListener('mouseleave', () => { a.style.transform = ''; });
-        });
     </script>
-    <style>
-        @keyframes gRipple {
-            from {
-                transform: scale(0);
-                opacity: 1;
-            }
-
-            to {
-                transform: scale(22);
-                opacity: 0;
-            }
-        }
-    </style>
-    <!-- Service Worker registration -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .catch(() => { /* SW not critical — fail silently */ });
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
             });
         }
     </script>

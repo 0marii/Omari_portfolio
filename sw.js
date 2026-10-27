@@ -1,5 +1,5 @@
 /**
- * Service Worker — mohammedalomari.dev
+ * Service Worker — omari.vercel.app
  * Strategy:
  *   HTML pages      → Network-first  (always fresh, offline fallback)
  *   CSS / JS        → Cache-first    (instant, background revalidation)
@@ -7,7 +7,7 @@
  *   CDN assets      → Stale-while-revalidate
  */
 
-const CACHE_VERSION  = 'v15';
+const CACHE_VERSION  = 'v21';
 const STATIC_CACHE   = `static-${CACHE_VERSION}`;
 const CDN_CACHE      = `cdn-${CACHE_VERSION}`;
 const PAGE_CACHE     = `pages-${CACHE_VERSION}`;
@@ -19,8 +19,6 @@ const PRECACHE_STATIC = [
   "/index.html",
   "/style.css",
   "/script.js",
-  "/js/perf.js",
-  "/js/scene.js",
   "/games/",
   "/games/index.html",
   "/games/games.css",
@@ -29,6 +27,7 @@ const PRECACHE_STATIC = [
   "/games/game-ui.js",
   "/games/catalog.json",
   "/404.html",
+  "/offline.html",
   "/Images/logo.png",
   "/Images/og-image.png",
   "/Images/wordle-game.jpg",
@@ -186,7 +185,7 @@ async function networkFirst(request, cacheName) {
     const cached = await caches.match(request);
     if (cached) return cached;
     // Offline fallback for HTML
-    const offline = await caches.match('/404.html');
+    const offline = await caches.match('/offline.html');
     return offline || new Response('Offline', { status: 503 });
   }
 }

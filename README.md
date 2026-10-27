@@ -4,7 +4,7 @@ Personal portfolio and browser games hub for **Mohammed Al-Omari** (Backend Soft
 
 **Live site Link 1:** [Main website](https://omari.vercel.app/)  
 
-**Games hub Link 1:** [gaemes website](https://omari.vercel.app/games)
+**Games hub Link 1:** [Games website](https://omari.vercel.app/games)
 
 
 ---
@@ -256,7 +256,7 @@ Registration: `index.html` and `games/index.html` register `/sw.js` on `load`.
 - **Sitemap:** 15 URLs (home + games hub + 13 games)
 - **robots.txt:** allows `/` and `/games/`, disallows config paths
 
-Sitemap host resolves from `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL`, or `SITE_URL` (default: `mohammedalomari.dev`).
+Sitemap host resolves from `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL`, or `SITE_URL` (default: `omari.vercel.app`).
 
 ---
 
@@ -332,7 +332,7 @@ Triggered on push/PR when `games/**`, `index.html`, `script.js`, `style.css`, `e
 | `PORT` | `server.js` | `3000` |
 | `VERCEL_PROJECT_PRODUCTION_URL` | `generate-sitemap.mjs` | — |
 | `VERCEL_URL` | `generate-sitemap.mjs` | — |
-| `SITE_URL` | `generate-sitemap.mjs` | `mohammedalomari.dev` |
+| `SITE_URL` | `generate-sitemap.mjs` | `omari.vercel.app` |
 
 No secrets required for local dev or deploy.
 
@@ -351,7 +351,7 @@ Portfolio content, design, and game implementations are personal work. Third-par
 **Mohammed Al-Omari** — Backend Software Engineer  
 Amman, Jordan
 
-- Website: [ Mohammad Al-omari](https://omari.vercel.app/)
+- Website: [Mohammed Al-Omari](https://omari.vercel.app/)
 - GitHub: [@0marii](https://github.com/0marii)
 - LinkedIn: [mohammad-al-omari](https://www.linkedin.com/in/mohammad-al-omari-49b99311b/)
 - Email: [mo.omari862@gmail.com](mailto:mo.omari862@gmail.com)

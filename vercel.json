@@ -32,7 +32,7 @@
     },
 
     {
-      "source": "/(index\\.html|404\\.html|games/index\\.html)",
+      "source": "/(index\\.html|404\\.html|offline\\.html|games/index\\.html)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
       ]

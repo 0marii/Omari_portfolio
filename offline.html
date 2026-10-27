@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <meta name="theme-color" content="#0E0E10"/>
+  <meta name="color-scheme" content="dark"/>
+  <title>Offline | Mohammed Al-Omari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-shell main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: clamp(3rem, 12vh, 6rem) var(--pad);
+    }
+    .status-page {
+      max-width: 28rem;
+      width: 100%;
+    }
+    .status-page__code {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .status-page__title {
+      font-family: var(--display);
+      font-size: clamp(2.25rem, 6vw, 3.25rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+    .status-page__desc {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      max-width: 24rem;
+    }
+    .status-page__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .page-shell .site-header { position: relative; }
+    .page-shell .site-footer { margin-top: auto; }
+    .page-shell .nav__menu--desktop {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 1rem 1.5rem;
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page-shell">
+  <header class="site-header is-scrolled" role="banner">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="index.html" class="nav__brand">Mohammed Al-Omari</a>
+      <ul class="nav__menu nav__menu--desktop" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games/index.html">Games</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="status-page">
+      <p class="status-page__code">Offline</p>
+      <h1 class="status-page__title">You’re offline.</h1>
+      <p class="status-page__desc">This page isn’t cached yet. Reconnect and try again — or open a game you’ve already visited.</p>
+      <div class="status-page__actions">
+        <a href="index.html" class="btn btn--primary">Try home</a>
+        <a href="games/index.html" class="btn btn--outline">M.GAMES</a>
+        <button type="button" class="btn btn--outline" onclick="location.reload()">Retry</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          Mohammed Al-Omari
+          <span>Backend Engineer · Amman</span>
+        </div>
+        <ul class="footer__socials" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games/index.html">Games</a></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Mohammed Al-Omari</p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

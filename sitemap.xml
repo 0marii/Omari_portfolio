@@ -3,108 +3,108 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
-    <loc>https://mohammedalomari.dev/</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mohammedalomari.dev/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammedalomari.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omari.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omari.vercel.app/"/>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/wordle</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/wordle</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/snake</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/snake</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/tetris</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/tetris</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/flappy</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/flappy</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/tower</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/tower</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/2048</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/2048</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/memory</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/memory</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/tictactoe</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/tictactoe</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/connect4</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/connect4</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/space</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/space</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/whack</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/whack</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/pong</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/pong</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://mohammedalomari.dev/games/dice-wars</loc>
-    <lastmod>2026-06-10</lastmod>
+    <loc>https://omari.vercel.app/games/dice-wars</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

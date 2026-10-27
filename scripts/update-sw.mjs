@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cat = JSON.parse(readFileSync(join(root, 'games/catalog.json'), 'utf8'));
 const paths = [
-  '/', '/index.html', '/style.css', '/script.js', '/js/perf.js', '/js/scene.js',
+  '/', '/index.html', '/style.css', '/script.js',
   '/games/', '/games/index.html', '/games/games.css', '/games/shared.css', '/games/game-skins.css', '/games/game-ui.js',
   '/games/catalog.json',
   '/404.html', '/Images/logo.png', '/Images/og-image.png', '/Images/wordle-game.jpg',

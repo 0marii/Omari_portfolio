@@ -33,4 +33,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://mohammedalomari.dev/sitemap.xml
+Sitemap: https://omari.vercel.app/sitemap.xml

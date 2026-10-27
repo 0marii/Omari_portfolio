@@ -147,7 +147,7 @@
     "title": "Dice Wars",
     "genre": "Board",
     "icon": "🎲",
-    "desc": "Roll dice, conquer territories.",
+    "desc": "Best-of-5 dice duel against AI.",
     "tags": [
       "Canvas",
       "Board"

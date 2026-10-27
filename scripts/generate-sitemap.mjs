@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Writes sitemap.xml (and robots.txt Sitemap line) from games/catalog.json.
- * Host: VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL, or SITE_URL (default: mohammedalomari.dev).
+ * Host: VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL, or SITE_URL (default: omari.vercel.app).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -9,7 +9,8 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(readFileSync(join(root, "games/catalog.json"), "utf8"));
-const DEFAULT_HOST = "mohammedalomari.dev";
+const DEFAULT_HOST = "omari.vercel.app";
+
 
 function siteBase() {
   const host =
