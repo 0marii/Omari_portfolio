@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Unbeatable minimax AI or two-player."/>
-  <meta name="author" content="Mohammed Al-Omari"/>
+  <meta name="author" content="Mohammad Al-Omari"/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://omari.vercel.app/games/tictactoe"/>
   <meta property="og:title" content="Tic-Tac-Toe — M.GAMES"/>
@@ -12,14 +12,19 @@
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://omari.vercel.app/games/tictactoe"/>
   <link rel="icon" type="image/png" href="/Images/logo.png"/>
-  <title>Tic-Tac-Toe — M.Games</title>
+  <title>Tic-Tac-Toe — M.GAMES</title>
   <link rel="stylesheet" href="shared.css" />
   <link rel="stylesheet" href="game-skins.css" />
-  </head>
+    <meta property="og:image" content="https://omari.vercel.app/Images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tic-Tac-Toe — M.GAMES">
+  <meta name="twitter:description" content="Unbeatable minimax AI or two-player.">
+  <meta name="twitter:image" content="https://omari.vercel.app/Images/og-image.png">
+</head>
 <body class="game--tictactoe">
   <div class="g-noise" aria-hidden="true"></div>
   <header class="game-header"><div class="game-header__inner">
-    <a href="index.html" class="game-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> Back</a>
+    <a href="/games" class="game-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> Back</a>
     <span class="game-title">TIC-TAC-TOE</span>
     <div class="game-hud"><div class="hud-item"><span class="hud-item__label">You</span><span class="hud-item__value" id="hudYou">0</span></div>
         <div class="hud-item"><span class="hud-item__label">AI</span><span class="hud-item__value" id="hudAI">0</span></div></div>
@@ -31,7 +36,7 @@
     <p class="game-overlay__sub" id="overlaySub"></p>
     <div class="game-overlay__actions">
       <button type="button" class="g-btn g-btn--primary" id="againBtn">Play Again</button>
-      <a href="index.html" class="g-btn g-btn--outline">← Back to Games</a>
+      <a href="/games" class="g-btn g-btn--outline">← Back to Games</a>
     </div>
   </div></div>
   <script src="tictactoe.js"></script>

@@ -7,7 +7,7 @@
  *   CDN assets      → Stale-while-revalidate
  */
 
-const CACHE_VERSION  = 'v24';
+const CACHE_VERSION  = 'v25';
 const STATIC_CACHE   = `static-${CACHE_VERSION}`;
 const CDN_CACHE      = `cdn-${CACHE_VERSION}`;
 const PAGE_CACHE     = `pages-${CACHE_VERSION}`;

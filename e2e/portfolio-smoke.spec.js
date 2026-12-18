@@ -5,9 +5,9 @@ test('homepage loads', async ({ page }) => {
   await expect(page.locator('#hero-heading')).toBeVisible();
   await expect(page.locator('#playground')).toHaveCount(0);
   const gamesLink = page.getByRole('link', { name: 'Games', exact: true });
-  await expect(page.locator('footer').getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/games/');
+  await expect(page.locator('footer').getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/games');
   await page.getByRole('navigation').getByRole('link', { name: 'Games' }).click();
-  await expect(page).toHaveURL(/\/games\/$/);
+  await expect(page).toHaveURL(/\/games$/);
   await page.locator('.g-back-link').click();
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByRole('button', { name: 'Toggle menu' }).click();

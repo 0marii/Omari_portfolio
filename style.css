@@ -614,3 +614,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .case-result dd { font: 500 1.15rem var(--mono); }
 .project-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; margin-block: 3rem; }
 .other-projects article { padding-block: 1.5rem; border-bottom: 1px solid var(--line-strong); }
+
+.archive-intro h2 { margin-top: 1.5rem; font: 500 1.5rem var(--display); }
+.award h3[id] { scroll-margin-top: 6rem; }
+.site-header .archive-links { margin-top: 0; }

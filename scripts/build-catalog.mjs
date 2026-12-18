@@ -23,7 +23,7 @@ function card(g) {
   const thumb = g.slug === 'wordle'
     ? `<div class="g-card__thumb"><img src="../Images/wordle-game.jpg" alt="Wordle" loading="lazy" class="g-card__thumb-img"/><div class="g-card__thumb-veil"></div></div>`
     : '';
-  return `<a href="${g.slug}.html" class="${cls}" data-genre="${g.genre}" aria-label="Play ${g.title}">
+  return `<a href="/games/${g.slug}" class="${cls}" data-genre="${g.genre}" aria-label="Play ${g.title}">
           ${thumb}
           <div class="g-card__badges">${badges.join('')}</div>
           <div class="g-card__icon">${g.icon}</div>

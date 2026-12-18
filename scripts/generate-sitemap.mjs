@@ -26,7 +26,7 @@ const entries = [
   { path: "/", changefreq: "weekly", priority: "1.0", hreflang: true },
   { path: "/projects", changefreq: "monthly", priority: "0.9" },
   { path: "/certifications", changefreq: "monthly", priority: "0.8" },
-  { path: "/games/", changefreq: "monthly", priority: "0.9" },
+  { path: "/games", changefreq: "monthly", priority: "0.9" },
   ...catalog.map((g) => ({
     path: `/games/${g.slug}`,
     changefreq: "yearly",

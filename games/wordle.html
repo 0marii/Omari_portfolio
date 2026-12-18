@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="description" content="Guess the 5-letter word in 6 tries."/>
-  <meta name="author" content="Mohammed Al-Omari"/>
+  <meta name="author" content="Mohammad Al-Omari"/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://omari.vercel.app/games/wordle"/>
   <meta property="og:title" content="Wordle — M.GAMES"/>
@@ -12,9 +12,14 @@
   <meta property="og:url" content="https://omari.vercel.app/games/wordle"/>
   <link rel="icon" type="image/png" href="/Images/logo.png"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wordle — M.Games</title>
+  <title>Wordle — M.GAMES</title>
   <link rel="stylesheet" href="shared.css" />
   <link rel="stylesheet" href="game-skins.css" />
+  <meta property="og:image" content="https://omari.vercel.app/Images/wordle-game.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wordle — M.GAMES">
+  <meta name="twitter:description" content="Guess the 5-letter word in 6 tries.">
+  <meta name="twitter:image" content="https://omari.vercel.app/Images/wordle-game.jpg">
 </head>
 <body class="game--wordle">
   <div class="g-noise" aria-hidden="true"></div>
@@ -22,7 +27,7 @@
   <!-- Header -->
   <header class="game-header">
     <div class="game-header__inner">
-      <a href="index.html" class="game-back">
+      <a href="/games" class="game-back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"/>
         </svg>
@@ -59,7 +64,7 @@
       <span class="game-overlay__score" id="overlayScore"></span>
       <div class="game-overlay__actions">
         <button class="g-btn g-btn--primary" id="playAgainBtn">Play Again</button>
-        <a href="index.html" class="g-btn g-btn--outline">← Back to Games</a>
+        <a href="/games" class="g-btn g-btn--outline">← Back to Games</a>
       </div>
     </div>
   </div>
