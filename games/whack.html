@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="color-scheme" content="light dark">
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="30-second reflex challenge."/>
 <meta name="author" content="Mohammad Al-Omari"/>
@@ -13,14 +14,33 @@
 <link rel="icon" type="image/png" href="/Images/logo.png"/>
 <title>Whack-a-Mole — M.GAMES</title>
 <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="game-skins.css" />
+  <link rel="stylesheet" href="game-skins.css" />
   <meta property="og:image" content="https://omari.vercel.app/Images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Whack-a-Mole — M.GAMES">
   <meta name="twitter:description" content="30-second reflex challenge.">
   <meta name="twitter:image" content="https://omari.vercel.app/Images/og-image.png">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/js/site.js"></script>
 </head>
 <body class="game--whack">
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <ul id="nav-drawer" class="site-links">
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/games">Games</a></li>
+      <li><a href="/certifications">Certificates</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="https://github.com/0marii">GitHub</a></li>
+      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+    </ul>
+    <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+  </nav>
+</header>
 <div class="g-noise" aria-hidden="true"></div>
 <header class="game-header"><div class="game-header__inner">
 <a href="/games" class="game-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> Back</a>
@@ -36,4 +56,25 @@
 <button type="button" class="g-btn g-btn--primary" id="againBtn">Play Again</button>
 </div></div>
 <script src="whack.js"></script><script src="game-ui.js"></script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        Mohammad Al-Omari
+        <span>Backend Engineer · Amman </span>
+      </div>
+      <ul class="footer__socials" role="list">
+        <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/certifications">Certificates</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/games">Games</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Mohammad Al-Omari</p>
+    </div>
+  </div>
+</footer>
 </body></html>

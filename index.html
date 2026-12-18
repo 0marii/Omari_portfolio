@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="theme-color" content="#0E0E10"/>
-  <meta name="color-scheme" content="dark"/>
+  <meta name="color-scheme" content="light dark">
 
   <title>Mohammad Al-Omari | Backend Software Engineer</title>
 
@@ -151,46 +151,32 @@
     .reveal { opacity: 1; transform: none; }
     .nav__toggle { display: none; }
   </style></noscript>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/js/site.js"></script>
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to main content</a>
 
-<header class="site-header" role="banner">
-  <nav class="nav container" aria-label="Main navigation">
-    <a href="#hero" class="nav__brand">Mohammad Al-Omari</a>
-    <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Toggle menu">
-      <span class="nav__toggle-bar" aria-hidden="true"></span>
-    </button>
-    <ul class="nav__menu nav__menu--desktop" role="list">
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <ul id="nav-drawer" class="site-links">
       <li><a href="/projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
       <li><a href="/games">Games</a></li>
       <li><a href="/certifications">Certificates</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li>
-        <a href="/cv/mohammad-al-omari.pdf"
-           target="_blank" rel="noopener noreferrer" class="nav__cv">View CV</a>
-      </li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="https://github.com/0marii">GitHub</a></li>
+      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
     </ul>
+    <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
   </nav>
 </header>
 
-<div class="nav-drawer" id="nav-drawer" hidden>
-  <ul class="nav__menu nav__menu--drawer" id="nav-menu" role="list">
-    <li><a href="/projects">Projects</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="/games">Games</a></li>
-    <li><a href="/certifications">Certificates</a></li>
-      <li><a href="#contact">Contact</a></li>
-    <li>
-      <a href="/cv/mohammad-al-omari.pdf"
-         target="_blank" rel="noopener noreferrer" class="nav__cv">View CV</a>
-    </li>
-  </ul>
-</div>
+
 
 <main id="main">
 

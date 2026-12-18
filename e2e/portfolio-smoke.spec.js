@@ -8,7 +8,7 @@ test('homepage loads', async ({ page }) => {
   await expect(page.locator('footer').getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/games');
   await page.getByRole('navigation').getByRole('link', { name: 'Games' }).click();
   await expect(page).toHaveURL(/\/games$/);
-  await page.locator('.g-back-link').click();
+  await page.getByRole('link', { name: 'Back to portfolio' }).click();
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByRole('button', { name: 'Toggle menu' }).click();
   await gamesLink.and(page.locator('#nav-drawer a')).click();
@@ -102,4 +102,24 @@ test('projects page links to GitHub and supports previous bookmarks', async ({ p
   await page.goto('/#syncflow');
   await expect(page).toHaveURL(/\/projects#syncflow$/);
   await expect(page.getByRole('heading', { name: 'SyncFlow Order API' })).toBeVisible();
+});
+
+test('theme follows the system until a manual choice, then persists across pages', async ({page}) => {
+  await page.emulateMedia({colorScheme: 'dark'});
+  await page.goto('/projects#syncflow');
+  const header = page.locator('.site-header');
+  const github = 'https://github.com/0marii';
+  await expect(header.getByRole('link', {name: 'GitHub'})).toHaveAttribute('href', github);
+  await expect(page.locator('footer').getByRole('link', {name: 'GitHub'})).toHaveAttribute('href', github);
+  const dark = await header.evaluate(el => getComputedStyle(el).backgroundColor);
+  await page.emulateMedia({colorScheme: 'light'});
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(header).not.toHaveCSS('background-color', dark);
+  await page.getByRole('button', {name: 'Switch to dark theme'}).click();
+  await expect(header).toHaveCSS('background-color', dark);
+  await page.goto('/games/wordle');
+  await expect(page.getByRole('button', {name: 'Switch to light theme'})).toBeVisible();
+  await expect(header).toHaveCSS('background-color', dark);
+  await expect(page.locator('footer').getByRole('link', {name: 'GitHub'})).toHaveAttribute('href', github);
+  expect(await page.evaluate(async () => (await document.fonts.load('16px "Space Grotesk"')).length)).toBe(1);
 });

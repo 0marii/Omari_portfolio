@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta name="color-scheme" content="light dark">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Certificates | Mohammad Al-Omari</title>
@@ -18,13 +19,26 @@
   <meta name="twitter:title" content="Certificates | Mohammad Al-Omari">
   <meta name="twitter:description" content="Explore Mohammad Al-Omari’s 27 certificates in backend engineering, data, automation, web development, and design.">
   <meta name="twitter:image" content="https://omari.vercel.app/Images/og-image.png">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/js/site.js"></script>
 </head>
 <body class="archive">
 <a class="skip-link" href="#main">Skip to certificates</a>
 <header class="site-header">
-  <nav class="container nav" aria-label="Portfolio navigation">
-    <a class="nav__brand" href="/">Mohammad Al-Omari</a>
-    <div class="archive-links"><a href="/projects">Projects</a><a href="/">Back to portfolio</a></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <ul id="nav-drawer" class="site-links">
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/games">Games</a></li>
+      <li><a href="/certifications">Certificates</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="https://github.com/0marii">GitHub</a></li>
+      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+    </ul>
+    <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
   </nav>
 </header>
 <main class="container" id="main">
@@ -338,6 +352,26 @@
     </div>
   </section>
 </main>
-<footer class="container archive-footer"><a href="/">Back to portfolio</a></footer>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        Mohammad Al-Omari
+        <span>Backend Engineer · Amman </span>
+      </div>
+      <ul class="footer__socials" role="list">
+        <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/certifications">Certificates</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/games">Games</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Mohammad Al-Omari</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

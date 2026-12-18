@@ -8,6 +8,7 @@ const cat = JSON.parse(readFileSync(join(root, 'games/catalog.json'), 'utf8'));
 const paths = [
   '/', '/index.html', '/projects', '/certifications', '/style.css', '/script.js',
   '/games/', '/games/index.html', '/games/games.css', '/games/shared.css', '/games/game-skins.css', '/games/game-ui.js',
+  '/site.css', '/js/site.js', '/fonts/space-grotesk.ttf',
   '/games/catalog.json', '/games/wordle.css',
   '/games/space-assets/playerShip1_blue.png', '/games/space-assets/playerShip3_orange.png',
   '/games/space-assets/laserBlue01.png', '/games/tower-assets/skyBackground.png',

@@ -7,7 +7,7 @@
  *   CDN assets      → Stale-while-revalidate
  */
 
-const CACHE_VERSION  = 'v27';
+const CACHE_VERSION  = 'v28';
 const STATIC_CACHE   = `static-${CACHE_VERSION}`;
 const CDN_CACHE      = `cdn-${CACHE_VERSION}`;
 const PAGE_CACHE     = `pages-${CACHE_VERSION}`;
@@ -27,6 +27,9 @@ const PRECACHE_STATIC = [
   "/games/shared.css",
   "/games/game-skins.css",
   "/games/game-ui.js",
+  "/site.css",
+  "/js/site.js",
+  "/fonts/space-grotesk.ttf",
   "/games/catalog.json",
   "/games/wordle.css",
   "/games/space-assets/playerShip1_blue.png",

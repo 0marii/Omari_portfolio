@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="robots" content="noindex"/>
   <meta name="theme-color" content="#0E0E10"/>
-  <meta name="color-scheme" content="dark"/>
+  <meta name="color-scheme" content="light dark">
   <title>Offline | Mohammed Al-Omari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="/style.css"/>
   <style>
     .page-shell {
       min-height: 100vh;
@@ -54,29 +54,31 @@
       flex-wrap: wrap;
       gap: 0.65rem;
     }
-    .page-shell .site-header { position: relative; }
-    .page-shell .site-footer { margin-top: auto; }
-    .page-shell .nav__menu--desktop {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 1rem 1.5rem;
-    }
   </style>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/js/site.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="page-shell">
-  <header class="site-header is-scrolled" role="banner">
-    <nav class="nav container" aria-label="Main navigation">
-      <a href="index.html" class="nav__brand">Mohammed Al-Omari</a>
-      <ul class="nav__menu nav__menu--desktop" role="list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="games/index.html">Games</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <ul id="nav-drawer" class="site-links">
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/games">Games</a></li>
+      <li><a href="/certifications">Certificates</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="https://github.com/0marii">GitHub</a></li>
+      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+    </ul>
+    <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+  </nav>
+</header>
 
   <main id="main">
     <div class="status-page">
@@ -84,30 +86,34 @@
       <h1 class="status-page__title">You’re offline.</h1>
       <p class="status-page__desc">This page isn’t cached yet. Reconnect and try again — or open a game you’ve already visited.</p>
       <div class="status-page__actions">
-        <a href="index.html" class="btn btn--primary">Try home</a>
-        <a href="games/index.html" class="btn btn--outline">M.GAMES</a>
+        <a href="/" class="btn btn--primary">Try home</a>
+        <a href="/games" class="btn btn--outline">M.GAMES</a>
         <button type="button" class="btn btn--outline" onclick="location.reload()">Retry</button>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          Mohammed Al-Omari
-          <span>Backend Engineer · Amman</span>
-        </div>
-        <ul class="footer__socials" role="list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="games/index.html">Games</a></li>
-        </ul>
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        Mohammad Al-Omari
+        <span>Backend Engineer · Amman </span>
       </div>
-      <div class="footer__bottom">
-        <p>&copy; 2026 Mohammed Al-Omari</p>
-      </div>
+      <ul class="footer__socials" role="list">
+        <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/certifications">Certificates</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/games">Games</a></li>
+      </ul>
     </div>
-  </footer>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Mohammad Al-Omari</p>
+    </div>
+  </div>
+</footer>
 </div>
 </body>
 </html>

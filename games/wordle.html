@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="color-scheme" content="light dark">
   <meta charset="UTF-8" />
   <meta name="description" content="Guess the 5-letter word in 6 tries."/>
   <meta name="author" content="Mohammad Al-Omari"/>
@@ -19,8 +20,27 @@
   <meta name="twitter:title" content="Word Masters — M.GAMES">
   <meta name="twitter:description" content="Guess the 5-letter word in 6 tries.">
   <meta name="twitter:image" content="https://omari.vercel.app/Images/wordle-game.jpg">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/js/site.js"></script>
 </head>
 <body>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <ul id="nav-drawer" class="site-links">
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/games">Games</a></li>
+      <li><a href="/certifications">Certificates</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="https://github.com/0marii">GitHub</a></li>
+      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+    </ul>
+    <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+  </nav>
+</header>
     <header class="navbar">
       <a class="back" href="/games/">Back to games</a>
       <h1 class="brand">Word Masters</h1>
@@ -66,5 +86,26 @@
     <button hidden id="replay" type="button">Play again</button>
     </main>
     <script src="wordle.js"></script>
-  </body>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        Mohammad Al-Omari
+        <span>Backend Engineer · Amman </span>
+      </div>
+      <ul class="footer__socials" role="list">
+        <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/certifications">Certificates</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/games">Games</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Mohammad Al-Omari</p>
+    </div>
+  </div>
+</footer>
+</body>
 </html>

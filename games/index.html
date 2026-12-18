@@ -6,7 +6,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <meta name="theme-color" content="#0E0E10" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark">
     <meta name="description"
         content="M.GAMES by Mohammad Al-Omari — Play 13 free browser games: Wordle, Snake, Tetris, 2048, Tower Build, Connect 4, Flappy Bird, Memory, Tic-Tac-Toe, Space Shooter, Whack-a-Mole, Pong, Dice Wars. Vanilla JS, zero ads." />
     <meta name="author" content="Mohammad Al-Omari" />
@@ -53,22 +53,29 @@
     <link rel="icon" type="image/png" href="/Images/logo.png" />
     <title>M.GAMES — 13 Free Browser Games</title>
   <meta name="twitter:image" content="https://omari.vercel.app/Images/og-image.png">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/js/site.js"></script>
 </head>
 
 <body>
 
-    <header class="g-header">
-        <nav class="g-nav g-container">
-            <a href="/games" class="g-brand" aria-label="M.GAMES Home">
-                <span class="g-brand__logo">M<span class="g-brand__dot">.</span>GAMES</span>
-            </a>
-            <ul class="g-nav__links" role="list">
-                <li><a href="#catalog">Games</a></li>
-                <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            </ul>
-            <a href="/" class="g-back-link">← Portfolio</a>
-        </nav>
-    </header>
+    <header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <ul id="nav-drawer" class="site-links">
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/games">Games</a></li>
+      <li><a href="/certifications">Certificates</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="https://github.com/0marii">GitHub</a></li>
+      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+    </ul>
+    <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+  </nav>
+</header>
 
     <main>
 
@@ -262,22 +269,27 @@
     </main>
 
     <!-- Footer -->
-    <footer class="g-footer">
-        <div class="g-container">
-            <div class="g-footer__inner">
-                <a href="/games" class="g-brand">
-                    <span class="g-brand__logo">M<span class="g-brand__dot">.</span>GAMES</span>
-                </a>
-                <div class="g-footer__links">
-                    <a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-github"></i> GitHub
-                    </a>
-                    <a href="/">← Back to Portfolio</a>
-                </div>
-            </div>
-            <p class="g-footer__copy">&copy; 2026 Mohammad Al-Omari · Built with Vanilla JS · No ads, no tracking</p>
-        </div>
-    </footer>
+    <footer class="site-footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        Mohammad Al-Omari
+        <span>Backend Engineer · Amman </span>
+      </div>
+      <ul class="footer__socials" role="list">
+        <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/certifications">Certificates</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/games">Games</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Mohammad Al-Omari</p>
+    </div>
+  </div>
+</footer>
 
     <script>
         'use strict';
