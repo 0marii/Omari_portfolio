@@ -27,47 +27,37 @@
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
     <ul id="nav-drawer" class="site-links">
       <li><a href="/projects">Projects</a></li>
-      <li><a href="/#about">About</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/games">Games</a></li>
       <li><a href="/certifications">Certificates</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="https://github.com/0marii">GitHub</a></li>
-      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+      <li><a class="cv-link" href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
     </ul>
     <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
-    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
   </nav>
 </header>
 <main class="container" id="main">
   <header class="archive-intro">
     <h1 class="hero__name">Certificates</h1>
     <p>27 certificates in engineering, automation, web development, and design.</p>
-    <h2>Selected credentials</h2>
-    <nav class="archive-links" aria-label="Selected credentials">
-      <a href="#credential-0">REST API Design</a>
-      <a href="#credential-1">TypeScript Fundamentals</a>
-      <a href="#credential-2">JavaScript: The Hard Parts, v2</a>
-      <a href="#credential-3">Zero to Hero in SQL: SQL for Data Analytics</a>
-      <a href="#credential-4">Git GitHub Mastery</a>
-      <a href="#credential-5">Certified Essentials Automation Professional</a>
-    </nav>
-    <h2>Full archive</h2>
-    <nav aria-label="Certificate groups" class="archive-links">
-      <a href="#engineering">Backend engineering, data, and developer tools</a>
-      <a href="#automation">Automation, AI, and delivery</a>
-      <a href="#web">Web engineering and accessibility</a>
-      <a href="#design">Design and search</a>
-    </nav>
+    <div class="certificate-controls" hidden>
+      <label>Search certificates<input type="search" id="certificate-search" placeholder="Title or issuer"></label>
+      <div class="category-field"><label for="certificate-category">Category</label><select id="certificate-category"><option value="">All categories</option><option value="engineering">Backend engineering, data, and developer tools</option><option value="automation">Automation, AI, and delivery</option><option value="web">Web engineering and accessibility</option><option value="design">Design and search</option></select></div>
+      <button type="button" class="btn btn--outline" id="certificate-reset">Reset</button>
+      <span role="status" id="certificate-count"></span>
+    </div>
+    <noscript><nav aria-label="Certificate groups" class="archive-links"><a href="#engineering">Backend engineering, data, and developer tools</a> <a href="#automation">Automation, AI, and delivery</a> <a href="#web">Web engineering and accessibility</a> <a href="#design">Design and search</a></nav></noscript>
   </header>
   <section class="archive-group" aria-labelledby="engineering">
     <h2 class="section__title" id="engineering">Backend engineering, data, and developer tools</h2>
     <div class="award-list">
       <article class="award">
-        <p class="award__issuer">FreeAcademy.ai</p>
         <h3 id="credential-0">REST API Design</h3>
+        <p class="award__issuer">FreeAcademy.ai</p>
         <p>Name resources, select HTTP methods and status codes, and document API authentication and versioning.</p>
         <p class="award__date">July 6, 2026</p>
         <div class="award__links">
@@ -76,8 +66,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">FreeAcademy.ai</p>
         <h3 id="credential-1">TypeScript Fundamentals</h3>
+        <p class="award__issuer">FreeAcademy.ai</p>
         <p>Use static types to describe JavaScript values and catch mistakes before a program runs.</p>
         <p class="award__date">July 15, 2026</p>
         <div class="award__links">
@@ -86,8 +76,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Frontend Masters</p>
         <h3 id="credential-2">JavaScript: The Hard Parts, v2</h3>
+        <p class="award__issuer">Frontend Masters</p>
         <p>Trace function execution, closures, and the scheduling of asynchronous work with callbacks and promises.</p>
         <p class="award__date">September 30, 2024</p>
         <div class="award__links">
@@ -96,8 +86,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy · Start-Tech Academy</p>
         <h3 id="credential-3">Zero to Hero in SQL: SQL for Data Analytics</h3>
+        <p class="award__issuer">Udemy · Start-Tech Academy</p>
         <p>Query, join, and summarize relational data in PostgreSQL to answer analytical questions.</p>
         <p class="award__date">May 18, 2025</p>
         <div class="award__links">
@@ -106,8 +96,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">FreeAcademy.ai</p>
         <h3 id="credential-4">Git GitHub Mastery</h3>
+        <p class="award__issuer">FreeAcademy.ai</p>
         <p>Practice branching, merging, and reviewing pull requests in a shared GitHub repository.</p>
         <p class="award__date">August 9, 2026</p>
         <div class="award__links">
@@ -116,8 +106,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy · Knowledge Nest</p>
         <h3>Understanding TypeScript For Beginner To Advanced</h3>
+        <p class="award__issuer">Udemy · Knowledge Nest</p>
         <p>Set up a TypeScript project, annotate values and functions, and compile the program to JavaScript.</p>
         <p class="award__date">April 16, 2025</p>
         <div class="award__links">
@@ -126,8 +116,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy · SDE Arts</p>
         <h3>Git, GitHub &amp; Markdown Crash Course: Learn Git, GitHub &amp; MD</h3>
+        <p class="award__issuer">Udemy · SDE Arts</p>
         <p>Track changes with Git, synchronize branches with GitHub, and write project documentation in Markdown.</p>
         <p class="award__date">January 12, 2025</p>
         <div class="award__links">
@@ -136,8 +126,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy · Sayman Creative Institute</p>
         <h3>Mastering C# Learn Building Games, Application, Softwares</h3>
+        <p class="award__issuer">Udemy · Sayman Creative Institute</p>
         <p>Apply C# programming fundamentals to exercises in game and application development.</p>
         <p class="award__date">June 1, 2025</p>
         <div class="award__links">
@@ -151,8 +141,8 @@
     <h2 class="section__title" id="automation">Automation, AI, and delivery</h2>
     <div class="award-list">
       <article class="award">
-        <p class="award__issuer">Automation Anywhere</p>
         <h3 id="credential-5">Certified Essentials Automation Professional</h3>
+        <p class="award__issuer">Automation Anywhere</p>
         <p>Assesses how to identify processes suitable for automation and build software bots with Automation 360.</p>
         <p class="award__date">January 21, 2025 · Expires January 21, 2027</p>
         <div class="award__links">
@@ -161,8 +151,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Dubai Centre for Artificial Intelligence · Dubai Future Foundation</p>
         <h3>One Million Prompters</h3>
+        <p class="award__issuer">Dubai Centre for Artificial Intelligence · Dubai Future Foundation</p>
         <p>Introduces generative AI and prompt engineering through practical applications of AI tools at work.</p>
         <div class="award__links">
           <a href="/certificates/one-million-prompters.pdf" aria-label="View certificate for One Million Prompters">View certificate</a>
@@ -170,8 +160,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy · Paul Ashun</p>
         <h3>Scrum Master Certification 2025 + Agile Scrum Certification</h3>
+        <p class="award__issuer">Udemy · Paul Ashun</p>
         <p>Explores Scrum roles, events, and the way teams organize and review work during a sprint.</p>
         <p class="award__date">June 1, 2025 · Course completion</p>
         <div class="award__links">
@@ -185,8 +175,8 @@
     <h2 class="section__title" id="web">Web engineering and accessibility</h2>
     <div class="award-list">
       <article class="award">
-        <p class="award__issuer">Institute of Management, Technology &amp; Finance</p>
         <h3>Web Development Professional Certification</h3>
+        <p class="award__issuer">Institute of Management, Technology &amp; Finance</p>
         <p>Assesses web development fundamentals across HTML, CSS, and JavaScript.</p>
         <p class="award__date">April 15, 2025</p>
         <div class="award__links">
@@ -195,8 +185,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">freeCodeCamp</p>
         <h3>Responsive Web Design Developer Certification</h3>
+        <p class="award__issuer">freeCodeCamp</p>
         <p>Build responsive pages through projects that practice semantic HTML, CSS, and layouts for different screen sizes.</p>
         <p class="award__date">April 15, 2024</p>
         <div class="award__links">
@@ -205,8 +195,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Frontend Masters</p>
         <h3>Website Accessibility, v2</h3>
+        <p class="award__issuer">Frontend Masters</p>
         <p>Check for accessibility barriers using keyboard navigation, focus management, and screen readers.</p>
         <p class="award__date">September 23, 2024</p>
         <div class="award__links">
@@ -215,8 +205,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Frontend Masters</p>
         <h3>JavaScript: From First Steps to Professional</h3>
+        <p class="award__issuer">Frontend Masters</p>
         <p>Use functions and browser events to update page content and fetch data from APIs.</p>
         <p class="award__date">September 22, 2024</p>
         <div class="award__links">
@@ -225,8 +215,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Frontend Masters</p>
         <h3>Getting Started with JavaScript, v2</h3>
+        <p class="award__issuer">Frontend Masters</p>
         <p>Explore JavaScript types, scope, and functions to understand how a program behaves.</p>
         <p class="award__date">September 10, 2024</p>
         <div class="award__links">
@@ -235,8 +225,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Frontend Masters</p>
         <h3>Complete Intro to Web Development, v3</h3>
+        <p class="award__issuer">Frontend Masters</p>
         <p>Combine HTML, CSS, and JavaScript to build a page and implement interactive behavior.</p>
         <p class="award__date">August 30, 2024</p>
         <div class="award__links">
@@ -245,8 +235,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Frontend Masters</p>
         <h3>CSS Foundations</h3>
+        <p class="award__issuer">Frontend Masters</p>
         <p>Style navigation, arrange content, and build layouts across a multi-page interface.</p>
         <p class="award__date">September 23, 2024</p>
         <div class="award__links">
@@ -255,8 +245,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Frontend Masters</p>
         <h3>Getting Started with CSS</h3>
+        <p class="award__issuer">Frontend Masters</p>
         <p>Style a portfolio website with selectors, typography, color, and layout rules.</p>
         <p class="award__date">September 8, 2024</p>
         <div class="award__links">
@@ -265,8 +255,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Orange Coursat</p>
         <h3>HTML Development</h3>
+        <p class="award__issuer">Orange Coursat</p>
         <p>Use HTML elements to give a web page its content and structure.</p>
         <p class="award__date">03/11/24</p>
         <div class="award__links">
@@ -275,8 +265,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Orange Coursat</p>
         <h3>CSS Development</h3>
+        <p class="award__issuer">Orange Coursat</p>
         <p>Use stylesheets to control how HTML content appears on the page.</p>
         <p class="award__date">03/11/24</p>
         <div class="award__links">
@@ -285,8 +275,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Orange Coursat</p>
         <h3>JavaScript</h3>
+        <p class="award__issuer">Orange Coursat</p>
         <p>Introduce interactive behavior to web pages with JavaScript.</p>
         <p class="award__date">03/11/24</p>
         <div class="award__links">
@@ -295,8 +285,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy</p>
         <h3>React Crash Course: From Zero to Hero</h3>
+        <p class="award__issuer">Udemy</p>
         <p>Build React interfaces with components, JSX, hooks, forms, and data from APIs.</p>
         <p class="award__date">May 28, 2025</p>
         <div class="award__links">
@@ -305,8 +295,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy</p>
         <h3>Complete jQuery Course: Learn jQuery Programming from A-Z</h3>
+        <p class="award__issuer">Udemy</p>
         <p>Select page elements and respond to user interaction with jQuery.</p>
         <p class="award__date">April 24, 2025</p>
         <div class="award__links">
@@ -315,8 +305,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy · Mohamed Hafis</p>
         <h3>HTML and CSS for Beginners 2024</h3>
+        <p class="award__issuer">Udemy · Mohamed Hafis</p>
         <p>Create simple websites through small projects in HTML structure and CSS styling.</p>
         <p class="award__date">January 12, 2025</p>
         <div class="award__links">
@@ -330,8 +320,8 @@
     <h2 class="section__title" id="design">Design and search</h2>
     <div class="award-list">
       <article class="award">
-        <p class="award__issuer">Udemy</p>
         <h3>Complete Figma Course: Web &amp; Mobile Projects from Scratch</h3>
+        <p class="award__issuer">Udemy</p>
         <p>Design web and mobile interfaces in Figma, from an initial layout to a finished design project.</p>
         <p class="award__date">May 26, 2025</p>
         <div class="award__links">
@@ -340,8 +330,8 @@
         </div>
       </article>
       <article class="award">
-        <p class="award__issuer">Udemy · Web Oral</p>
         <h3>The Complete SEO Guide: SEO For Beginner to Expert</h3>
+        <p class="award__issuer">Udemy · Web Oral</p>
         <p>Explore search optimization techniques for improving how a website or blog appears in search results.</p>
         <p class="award__date">April 20, 2025</p>
         <div class="award__links">
@@ -352,6 +342,7 @@
     </div>
   </section>
 </main>
+<script src="/js/certificates.js"></script>
 <footer class="site-footer">
   <div class="container">
     <div class="footer__inner">
@@ -363,6 +354,7 @@
         <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/certifications">Certificates</a></li>
         <li><a href="/projects">Projects</a></li>
         <li><a href="/games">Games</a></li>
@@ -370,6 +362,7 @@
     </div>
     <div class="footer__bottom">
       <p>&copy; 2026 Mohammad Al-Omari</p>
+      <button type="button" class="theme-reset" hidden>Use device theme</button>
     </div>
   </div>
 </footer>

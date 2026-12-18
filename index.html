@@ -161,18 +161,17 @@
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
     <ul id="nav-drawer" class="site-links">
       <li><a href="/projects">Projects</a></li>
-      <li><a href="/#about">About</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/games">Games</a></li>
       <li><a href="/certifications">Certificates</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="https://github.com/0marii">GitHub</a></li>
-      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+      <li><a class="cv-link" href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
     </ul>
     <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
-    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
   </nav>
 </header>
 
@@ -188,7 +187,7 @@
       <p class="hero__headline">I build APIs and backend systems.</p>
       <p class="hero__bio">I work with TypeScript, Node.js, and NestJS to connect services and keep data consistent when requests overlap or messages arrive twice.</p>
       <div class="hero__actions">
-        <a href="/projects#syncflow" class="btn btn--primary">Explore the order API</a>
+        <a href="/projects" class="btn btn--primary">View projects</a>
         <a href="/cv/mohammad-al-omari.pdf" class="btn btn--outline">View CV</a>
       </div>
     </div>
@@ -212,27 +211,18 @@ WHERE id = :productId
     <a href="/projects">View all projects <span aria-hidden="true">→</span></a>
   </div>
   <div class="project-preview__grid">
-    <details>
-      <summary><span>SyncFlow Order API</span><small>NestJS · SQLite</small></summary>
-      <div>
+    <article class="work-card"><h3>SyncFlow Order API</h3><small>NestJS · SQLite</small>
         <p>When two customers order the last unit, only one checkout should succeed. SyncFlow reserves stock and saves the order in one database transaction.</p>
         <a href="/projects#syncflow">Explore the order transaction</a>
-      </div>
-    </details>
-    <details>
-      <summary><span>Lead Scanner</span><small>Next.js · OpenStreetMap</small></summary>
-      <div>
+      </article>
+    <article class="work-card"><h3>Lead Scanner</h3><small>Next.js · OpenStreetMap</small>
         <p>Select an area on a map, find local businesses, and export the results. The scan API bounds each search and reports when the live data provider is unavailable.</p>
         <a href="/projects#lead-scanner">Explore the scan workflow</a>
-      </div>
-    </details>
-    <details>
-      <summary><span>Smoking Cessation Clinic</span><small>ASP.NET Core · Angular</small></summary>
-      <div>
+      </article>
+    <article class="work-card"><h3>Smoking Cessation Clinic</h3><small>ASP.NET Core · Angular</small>
         <p>I built this platform with three classmates. Clinic staff publish schedules, review appointment requests, and track patients across visits.</p>
         <a href="/projects#smoking-cessation-clinic">Explore the clinic project</a>
-      </div>
-    </details>
+      </article>
   </div>
 </section>
 
@@ -294,14 +284,14 @@ WHERE id = :productId
   <div class="container">
     <header class="section-header reveal">
       <span class="section__label">Experience</span>
-      <h2 id="exp-heading" class="section__title">Where I've shipped</h2>
+      <h2 id="exp-heading" class="section__title">Experience</h2>
     </header>
 
     <div class="exp-list">
       <article class="exp-item reveal">
-        <p class="exp-item__period">Jan 2026 — Present</p>
         <h3 class="exp-item__role">Backend Software Engineer</h3>
         <p class="exp-item__company">Mobasher Auctions · Amman, Jordan</p>
+        <p class="exp-item__period">Jan 2026 — Present</p>
         <ul class="exp-item__bullets">
           <li>Built Redis Streams consumers and PostgreSQL inbox and outbox workflows to handle repeat deliveries without applying the same state change twice.</li>
           <li>Worked on double-entry ledger and escrow workflows with optimistic locking and webhook replay protection.</li>
@@ -309,9 +299,9 @@ WHERE id = :productId
         </ul>
       </article>
       <article class="exp-item reveal">
-        <p class="exp-item__period">Mar 2024 — May 2024</p>
         <h3 class="exp-item__role">Frontend Engineer (Intern)</h3>
         <p class="exp-item__company">Zain Headquarters · Amman, Jordan</p>
+        <p class="exp-item__period">Mar 2024 — May 2024</p>
         <ul class="exp-item__bullets">
           <li>Built responsive web interfaces with HTML, CSS, and JavaScript aligned to design and stakeholder requirements.</li>
           <li>Collaborated on reusable UI components and improved page load performance.</li>
@@ -325,15 +315,15 @@ WHERE id = :productId
   <div class="container">
     <div class="reveal">
       <span class="section__label">Contact</span>
-      <h2 id="contact-heading" class="contact__title">Let's build something solid.</h2>
-      <p class="contact__desc">Open to backend engineering roles, collaborations, and architecture conversations. I respond promptly.</p>
-      <a class="contact__email" href="mailto:mo.omari862@gmail.com">mo.omari862@gmail.com</a>
+      <h2 id="contact-heading" class="contact__title">Contact Mohammad</h2>
+      <p class="contact__desc">Open to backend engineering roles, collaborations, and architecture conversations.</p>
+      <p class="contact__email">mo.omari862@gmail.com</p>
       <div class="contact__links">
         <a href="mailto:mo.omari862@gmail.com" class="btn btn--primary">Email me</a>
         <a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
           <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
         </a>
-        <a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">View CV</a>
+
       </div>
     </div>
   </div>
@@ -352,6 +342,7 @@ WHERE id = :productId
         <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/certifications">Certificates</a></li>
         <li><a href="/projects">Projects</a></li>
         <li><a href="/games">Games</a></li>
@@ -359,6 +350,7 @@ WHERE id = :productId
     </div>
     <div class="footer__bottom">
       <p>&copy; 2026 Mohammad Al-Omari</p>
+      <button type="button" class="theme-reset" hidden>Use device theme</button>
     </div>
   </div>
 </footer>

@@ -6,6 +6,8 @@
   function apply() {
     const theme = choice === 'dark' || choice === 'light' ? choice : system.matches ? 'dark' : 'light';
     document.documentElement.dataset.theme = theme;
+    const reset = document.querySelector('.theme-reset');
+    if (reset) reset.hidden = choice !== 'light' && choice !== 'dark';
     const dark = theme === 'dark';
     const button = document.querySelector('.theme-switch');
     if (button) {
@@ -26,6 +28,12 @@
     const menu = nav.querySelector('.site-menu-toggle');
     theme.hidden = menu.hidden = false;
     apply();
+    document.querySelector('.theme-reset').onclick = () => {
+      choice = null;
+      try { localStorage.removeItem(key); } catch {}
+      apply();
+      theme.focus();
+    };
     theme.onclick = () => {
       choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem(key, choice); } catch {}
@@ -35,12 +43,20 @@
     menu.onclick = () => {
       const opening = menu.getAttribute('aria-expanded') !== 'true';
       menu.setAttribute('aria-expanded', String(opening));
-      if (opening) nav.querySelector('.site-links a').focus();
+
     };
-    for (const link of nav.querySelectorAll('.site-links a')) {
-      if (link.origin === location.origin && link.pathname === location.pathname && !link.hash)
-        link.setAttribute('aria-current', 'page');
+    function markCurrent() {
+      for (const link of nav.querySelectorAll('.site-links a')) {
+        const current = link.origin === location.origin &&
+          ((link.pathname === location.pathname && link.hash === location.hash) ||
+           (!link.hash && link.pathname === location.pathname && location.pathname !== '/') ||
+           (link.pathname === '/games' && location.pathname.startsWith('/games/')));
+        if (current) link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+        else link.removeAttribute('aria-current');
+      }
     }
+    markCurrent();
+    window.addEventListener('hashchange', markCurrent);
     nav.addEventListener('keydown', event => {
       event.stopPropagation();
       if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); }

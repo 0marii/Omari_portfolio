@@ -28,18 +28,17 @@
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
     <ul id="nav-drawer" class="site-links">
       <li><a href="/projects">Projects</a></li>
-      <li><a href="/#about">About</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/games">Games</a></li>
       <li><a href="/certifications">Certificates</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="https://github.com/0marii">GitHub</a></li>
-      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+      <li><a class="cv-link" href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
     </ul>
     <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
-    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
   </nav>
 </header>
   <div class="g-noise" aria-hidden="true"></div>
@@ -50,10 +49,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"/>
         </svg>
-        Back
-      </a>
+        Back to games</a>
 
-      <span class="game-title">TETRIS</span>
+      <span class="game-title">Tetris</span>
 
       <div class="game-hud">
         <div class="hud-item">
@@ -154,6 +152,7 @@
         <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/certifications">Certificates</a></li>
         <li><a href="/projects">Projects</a></li>
         <li><a href="/games">Games</a></li>
@@ -161,6 +160,7 @@
     </div>
     <div class="footer__bottom">
       <p>&copy; 2026 Mohammad Al-Omari</p>
+      <button type="button" class="theme-reset" hidden>Use device theme</button>
     </div>
   </div>
 </footer>

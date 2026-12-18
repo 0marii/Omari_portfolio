@@ -62,211 +62,88 @@
     <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
     <ul id="nav-drawer" class="site-links">
       <li><a href="/projects">Projects</a></li>
-      <li><a href="/#about">About</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/games">Games</a></li>
       <li><a href="/certifications">Certificates</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="https://github.com/0marii">GitHub</a></li>
-      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+      <li><a class="cv-link" href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
     </ul>
     <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
-    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
   </nav>
 </header>
 
-    <main>
-
-        <section class="g-hero">
-            <div class="g-container">
-                <p class="g-hero__badge">13 games · Vanilla JS · No ads</p>
-                <h1 class="g-hero__title">
-                    <span class="g-hero__title-line">M.GAMES</span>
-                </h1>
-                <p class="g-hero__sub">
-                    Choose a game and play in your browser.
-                </p>
-                <a href="#catalog" class="g-btn g-btn--primary">Browse games</a>
-            </div>
-        </section>
-
-        <!-- CATALOG -->
-        <section id="catalog" class="g-catalog">
-            <div class="g-container">
-                <div class="g-catalog__header">
-                    <span class="g-label">All Games</span>
-                    <h2 class="g-section-title">Choose Your Game</h2>
-                    <p class="g-section-sub">13 browser games, each built with care. Instant play, no sign-up.</p>
-                    <!-- Genre Filter -->
-        <div class="g-filter" role="group" aria-label="Filter by genre">
-          <button class="g-filter__btn active" data-filter="all">All</button>
-          <button class="g-filter__btn" data-filter="Action">Action</button>
-          <button class="g-filter__btn" data-filter="Arcade">Arcade</button>
-          <button class="g-filter__btn" data-filter="Board">Board</button>
-          <button class="g-filter__btn" data-filter="Puzzle">Puzzle</button>
-          <button class="g-filter__btn" data-filter="Strategy">Strategy</button>
-          <button class="g-filter__btn" data-filter="Word">Word</button>
-          <button class="g-filter__btn" data-filter="Memory">Memory</button>
-          <button class="g-filter__btn" data-filter="Skill">Skill</button>
-        </div>
-      </div>
-
-      <div class="g-grid">
-
-<a href="/games/wordle" class="g-card g-card--featured g-card--has-thumb" data-genre="Word" aria-label="Play Wordle">
-          <div class="g-card__thumb"><img src="../Images/wordle-game.jpg" alt="Wordle" loading="lazy" class="g-card__thumb-img"/><div class="g-card__thumb-veil"></div></div>
-          <div class="g-card__badges"><span class="g-badge g-badge--hot">HOT</span><span class="g-badge g-badge--genre">Word</span></div>
-          <div class="g-card__icon">🟩</div>
-          <h3 class="g-card__title">Wordle</h3>
-          <p class="g-card__desc">Guess the 5-letter word in 6 tries.</p>
-          <div class="g-card__meta"><span class="g-tag">DOM</span><span class="g-tag">Word</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+    <main class="library" id="catalog">
+<!-- library -->
+<h1>M.GAMES</h1>
+<p>Choose a game to play in your browser.</p>
+<div class="library-filters" aria-label="Filter by genre" role="group" hidden><button type="button" data-filter="All" aria-pressed="true">All</button>
+<button type="button" data-filter="Action" aria-pressed="false">Action</button>
+<button type="button" data-filter="Arcade" aria-pressed="false">Arcade</button>
+<button type="button" data-filter="Board" aria-pressed="false">Board</button>
+<button type="button" data-filter="Memory" aria-pressed="false">Memory</button>
+<button type="button" data-filter="Puzzle" aria-pressed="false">Puzzle</button>
+<button type="button" data-filter="Skill" aria-pressed="false">Skill</button>
+<button type="button" data-filter="Strategy" aria-pressed="false">Strategy</button>
+<button type="button" data-filter="Word" aria-pressed="false">Word</button></div>
+<p class="library-count" role="status">13 games</p>
+<div class="g-grid"><a href="/games/wordle" class="g-card" data-genre="Word" aria-label="Play Word Masters">
+  <img src="/games/previews/wordle.webp" width="640" height="400" alt="" loading="eager">
+  <div class="card-copy"><h2>Word Masters</h2><p>Guess the 5-letter word in 6 tries.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/snake" class="g-card" data-genre="Arcade" aria-label="Play Snake">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--genre">Arcade</span></div>
-          <div class="g-card__icon">🐍</div>
-          <h3 class="g-card__title">Snake</h3>
-          <p class="g-card__desc">Neon snake with speed progression.</p>
-          <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">Arcade</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
-<a href="/games/tetris" class="g-card g-card--featured" data-genre="Arcade" aria-label="Play Tetris">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--hot">HOT</span><span class="g-badge g-badge--genre">Arcade</span></div>
-          <div class="g-card__icon">🧱</div>
-          <h3 class="g-card__title">Tetris</h3>
-          <p class="g-card__desc">Seven tetrominoes, ghost piece, levels.</p>
-          <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">Classic</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/snake.webp" width="640" height="400" alt="" loading="eager">
+  <div class="card-copy"><h2>Snake</h2><p>Neon snake with speed progression.</p><span>Play &rarr;</span></div>
+</a>
+<a href="/games/tetris" class="g-card" data-genre="Arcade" aria-label="Play Tetris">
+  <img src="/games/previews/tetris.webp" width="640" height="400" alt="" loading="eager">
+  <div class="card-copy"><h2>Tetris</h2><p>Seven tetrominoes, ghost piece, levels.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/flappy" class="g-card" data-genre="Arcade" aria-label="Play Flappy Bird">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--genre">Arcade</span></div>
-          <div class="g-card__icon">🐦</div>
-          <h3 class="g-card__title">Flappy Bird</h3>
-          <p class="g-card__desc">Dodge pipes, beat your high score.</p>
-          <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">Reflex</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/flappy.webp" width="640" height="400" alt="" loading="eager">
+  <div class="card-copy"><h2>Flappy Bird</h2><p>Dodge pipes, beat your high score.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/tower" class="g-card" data-genre="Arcade" aria-label="Play Building Tower">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Arcade</span></div>
-          <div class="g-card__icon">🏗️</div>
-          <h3 class="g-card__title">Building Tower</h3>
-          <p class="g-card__desc">Stack blocks with perfect timing.</p>
-          <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">Arcade</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/tower.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Building Tower</h2><p>Stack blocks with perfect timing.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/2048" class="g-card" data-genre="Puzzle" aria-label="Play 2048">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--genre">Puzzle</span></div>
-          <div class="g-card__icon">⬛</div>
-          <h3 class="g-card__title">2048</h3>
-          <p class="g-card__desc">Slide and merge tiles to 2048.</p>
-          <div class="g-card__meta"><span class="g-tag">DOM</span><span class="g-tag">Puzzle</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/2048.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>2048</h2><p>Slide and merge tiles to 2048.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/memory" class="g-card" data-genre="Memory" aria-label="Play Memory Match">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Memory</span></div>
-          <div class="g-card__icon">🃏</div>
-          <h3 class="g-card__title">Memory Match</h3>
-          <p class="g-card__desc">Flip and match all pairs in fewest moves.</p>
-          <div class="g-card__meta"><span class="g-tag">CSS 3D</span><span class="g-tag">Memory</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/memory.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Memory Match</h2><p>Flip and match all pairs in fewest moves.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/tictactoe" class="g-card" data-genre="Strategy" aria-label="Play Tic-Tac-Toe">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--genre">Strategy</span></div>
-          <div class="g-card__icon">❌</div>
-          <h3 class="g-card__title">Tic-Tac-Toe</h3>
-          <p class="g-card__desc">Play against the minimax AI.</p>
-          <div class="g-card__meta"><span class="g-tag">DOM</span><span class="g-tag">AI</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/tictactoe.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Tic-Tac-Toe</h2><p>Play against the minimax AI.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/connect4" class="g-card" data-genre="Strategy" aria-label="Play Connect 4">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Strategy</span></div>
-          <div class="g-card__icon">🔴</div>
-          <h3 class="g-card__title">Connect 4</h3>
-          <p class="g-card__desc">Drop discs, connect four in a row.</p>
-          <div class="g-card__meta"><span class="g-tag">DOM</span><span class="g-tag">AI</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
-<a href="/games/space" class="g-card g-card--featured" data-genre="Action" aria-label="Play Space Shooter">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Action</span></div>
-          <div class="g-card__icon">🚀</div>
-          <h3 class="g-card__title">Space Shooter</h3>
-          <p class="g-card__desc">Steer your fighter and blast incoming raiders.</p>
-          <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">Action</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/connect4.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Connect 4</h2><p>Drop discs, connect four in a row.</p><span>Play &rarr;</span></div>
+</a>
+<a href="/games/space" class="g-card" data-genre="Action" aria-label="Play Space Shooter">
+  <img src="/games/previews/space.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Space Shooter</h2><p>Steer your fighter and blast incoming raiders.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/whack" class="g-card" data-genre="Skill" aria-label="Play Whack-a-Mole">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Skill</span></div>
-          <div class="g-card__icon">🔨</div>
-          <h3 class="g-card__title">Whack-a-Mole</h3>
-          <p class="g-card__desc">30-second reflex challenge.</p>
-          <div class="g-card__meta"><span class="g-tag">DOM</span><span class="g-tag">Reflex</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/whack.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Whack-a-Mole</h2><p>30-second reflex challenge.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/pong" class="g-card" data-genre="Skill" aria-label="Play Pong">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Skill</span></div>
-          <div class="g-card__icon">🏓</div>
-          <h3 class="g-card__title">Pong</h3>
-          <p class="g-card__desc">Classic paddle vs AI to 7 points.</p>
-          <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">AI</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
+  <img src="/games/previews/pong.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Pong</h2><p>Classic paddle vs AI to 7 points.</p><span>Play &rarr;</span></div>
+</a>
 <a href="/games/dice-wars" class="g-card" data-genre="Board" aria-label="Play Dice Wars">
-          
-          <div class="g-card__badges"><span class="g-badge g-badge--new">NEW</span><span class="g-badge g-badge--genre">Board</span></div>
-          <div class="g-card__icon">🎲</div>
-          <h3 class="g-card__title">Dice Wars</h3>
-          <p class="g-card__desc">Best-of-5 dice duel against AI.</p>
-          <div class="g-card__meta"><span class="g-tag">Canvas</span><span class="g-tag">Board</span></div>
-          <div class="g-card__play">Play Now <i class="fa-solid fa-arrow-right"></i></div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT STRIP -->
-        <section class="g-about">
-            <div class="g-container">
-                <div class="g-about__grid">
-                    <div class="g-about__stat">
-                        <span class="g-about__num">13</span>
-                        <span class="g-about__label">Games Built</span>
-                    </div>
-                    <div class="g-about__stat">
-                        <span class="g-about__num">0</span>
-                        <span class="g-about__label">Ads</span>
-                    </div>
-                    <div class="g-about__stat">
-                        <span class="g-about__num">0</span>
-                        <span class="g-about__label">Frameworks Used</span>
-                    </div>
-                    <div class="g-about__stat">
-                        <span class="g-about__num">∞</span>
-                        <span class="g-about__label">Fun</span>
-                    </div>
-                </div>
-                <p class="g-about__text">
-                    Every game here was written from scratch in Vanilla JS — no game engines, no React, no jQuery.
-                    Just the platform APIs: Canvas 2D, DOM, requestAnimationFrame, and localStorage.
-                    Clean code. Real craft.
-                </p>
-            </div>
-        </section>
-
-    </main>
+  <img src="/games/previews/dice-wars.webp" width="640" height="400" alt="" loading="lazy">
+  <div class="card-copy"><h2>Dice Wars</h2><p>Best-of-5 dice duel against AI.</p><span>Play &rarr;</span></div>
+</a></div>
+<!-- end library -->
+</main>
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -280,6 +157,7 @@
         <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/certifications">Certificates</a></li>
         <li><a href="/projects">Projects</a></li>
         <li><a href="/games">Games</a></li>
@@ -287,56 +165,12 @@
     </div>
     <div class="footer__bottom">
       <p>&copy; 2026 Mohammad Al-Omari</p>
+      <button type="button" class="theme-reset" hidden>Use device theme</button>
     </div>
   </div>
 </footer>
 
-    <script>
-        'use strict';
-
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const revealObs = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (!e.isIntersecting) return;
-                e.target.classList.add('visible');
-                revealObs.unobserve(e.target);
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-
-        document.querySelectorAll('.g-card, .g-about__stat').forEach((c) => {
-            if (reduced) c.classList.add('visible');
-            else revealObs.observe(c);
-        });
-
-        const filterBtns = document.querySelectorAll('.g-filter__btn');
-        const grid = document.querySelector('.g-grid');
-        const gameCards = Array.from(document.querySelectorAll('.g-card'));
-        const originalOrder = [...gameCards];
-
-        function applyGenreFilter(genre) {
-            const sorted = [...originalOrder].sort((a, b) => {
-                if (genre === 'all') return originalOrder.indexOf(a) - originalOrder.indexOf(b);
-                const aMatch = a.dataset.genre === genre;
-                const bMatch = b.dataset.genre === genre;
-                if (aMatch === bMatch) return originalOrder.indexOf(a) - originalOrder.indexOf(b);
-                return aMatch ? -1 : 1;
-            });
-            sorted.forEach((card) => grid.appendChild(card));
-            sorted.forEach((card) => {
-                const match = genre === 'all' || card.dataset.genre === genre;
-                card.style.opacity = match ? '' : '0.25';
-                card.style.pointerEvents = match ? '' : 'none';
-            });
-        }
-
-        filterBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach((b) => b.classList.remove('active'));
-                btn.classList.add('active');
-                applyGenreFilter(btn.dataset.filter);
-            });
-        });
-    </script>
+    <script src="library.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

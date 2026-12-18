@@ -43,28 +43,20 @@ test('archive navigation works on mobile and each award opens', async ({ page, r
   await page.getByRole('link', { name: 'Back to portfolio' }).first().click();
   const cv = await request.get(await page.locator('.hero__actions').getByText('View CV').getAttribute('href'));
   expect(cv.headers()['content-type']).toBe('application/pdf');
-  await page.getByRole('link', { name: 'Explore the order API' }).click();
+  await page.getByRole('link', { name: 'Explore the order transaction' }).click();
   await expect(page).toHaveURL(/\/projects#syncflow$/);
 });
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
-  test('featured cards expand and link to their project on mobile', async ({ page }) => {
+  test('featured cards link to their project on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     const slugs = ['syncflow', 'lead-scanner', 'smoking-cessation-clinic'];
     for (const [index, slug] of slugs.entries()) {
       await page.goto('/');
-      const card = page.locator('.project-preview details').nth(index);
-      const summary = card.locator('summary');
-      await expect(card.getByRole('link')).toBeHidden();
-      await summary.focus();
-      await page.keyboard.press('Enter');
+      const card = page.locator('.work-card').nth(index);
       await expect(card.getByRole('link')).toBeVisible();
-      await page.keyboard.press('Enter');
-      await expect(card.getByRole('link')).toBeHidden();
-      await page.keyboard.press('Enter');
-      await page.keyboard.press('Tab');
-      await expect(card.getByRole('link')).toBeFocused();
+      await card.getByRole('link').focus();
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL('/projects#' + slug);
       await expect(page.locator('#' + slug)).toBeInViewport();
@@ -92,7 +84,7 @@ test('projects page links to GitHub and supports previous bookmarks', async ({ p
   await page.goto('/');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects' }).click();
   await expect(page).toHaveURL(/\/projects$/);
-  await expect(page.getByRole('link', { name: 'View my GitHub profile' })).toHaveAttribute('href', 'https://github.com/0marii');
+  await expect(page.locator('header.site-header a[href="https://github.com/0marii"]')).toHaveAttribute('href', 'https://github.com/0marii');
   await expect(page.locator('main article > h2, .other-projects article > h3')).toHaveText([
     'SyncFlow Order API', 'Lead Scanner', 'Smoking Cessation Clinic', 'Jira Integration API',
     'locked-in', 'TDEC Company Website', 'Wordle Engine',
@@ -121,5 +113,36 @@ test('theme follows the system until a manual choice, then persists across pages
   await expect(page.getByRole('button', {name: 'Switch to light theme'})).toBeVisible();
   await expect(header).toHaveCSS('background-color', dark);
   await expect(page.locator('footer').getByRole('link', {name: 'GitHub'})).toHaveAttribute('href', github);
+  await page.getByRole('button', {name: 'Use device theme'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(async () => (await document.fonts.load('16px "Space Grotesk"')).length)).toBe(1);
+});
+
+test('credential search combines with category and a direct link reveals a hidden award', async ({page}) => {
+  await page.goto('/certifications');
+  await page.getByLabel('Search certificates').fill('freeacademy');
+  await page.getByLabel('Category', {exact:true}).selectOption('engineering');
+  await expect(page.locator('.award:visible').first()).toContainText('REST API Design');
+  await page.getByLabel('Search certificates').fill('no-such-course');
+  await expect(page.getByRole('status')).toHaveText('0 certificates');
+  await page.evaluate(() => { location.hash = 'credential-0'; });
+  await expect(page.locator('#credential-0')).toBeInViewport();
+  await expect(page.locator('.award:visible')).toHaveCount(27);
+});
+
+test('genre controls filter visible games and restore the full library', async ({page}) => {
+  await page.goto('/games');
+  const buttons = page.locator('.library-filters button');
+  for (const button of await buttons.all()) {
+    await button.click();
+    const genre = await button.textContent();
+    await expect(button).toHaveAttribute('aria-pressed','true');
+    if (genre !== 'All') {
+      const visible = page.locator('.g-card:visible');
+      expect(await visible.count()).toBeGreaterThan(0);
+      expect(await visible.evaluateAll(cards => cards.map(c => c.dataset.genre))).toEqual(Array(await visible.count()).fill(genre));
+    }
+  }
+  await page.getByRole('button',{name:'All',exact:true}).click();
+  await expect(page.locator('.g-card:visible')).toHaveCount(13);
 });

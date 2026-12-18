@@ -27,30 +27,35 @@
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <a class="nav__brand" href="/" aria-label="Back to portfolio">Mohammad Al-Omari</a>
+    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
     <ul id="nav-drawer" class="site-links">
       <li><a href="/projects">Projects</a></li>
-      <li><a href="/#about">About</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/games">Games</a></li>
       <li><a href="/certifications">Certificates</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="https://github.com/0marii">GitHub</a></li>
-      <li><a href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
+      <li><a class="cv-link" href="/cv/mohammad-al-omari.pdf" target="_blank" rel="noopener">View CV</a></li>
     </ul>
     <button class="theme-switch" type="button" hidden aria-label="Change theme"><span aria-hidden="true"></span></button>
-    <button class="site-menu-toggle" type="button" hidden aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
   </nav>
 </header>
 <main class="container projects" id="main">
   <header class="archive-intro">
     <h1 class="hero__name">Projects</h1>
     <p>Backend services, integrations, and web applications I’ve built or helped design.</p>
-    <a class="btn btn--outline" href="https://github.com/0marii">View my GitHub profile</a>
+    <nav class="project-index" aria-label="Project index"><a href="#syncflow">SyncFlow Order API</a>
+<a href="#lead-scanner">Lead Scanner</a>
+<a href="#smoking-cessation-clinic">Smoking Cessation Clinic</a>
+<a href="#jira">Jira Integration API</a>
+<a href="#locked-in">locked-in</a>
+<a href="#tdec">TDEC Company Website</a>
+<a href="#wordle">Wordle Engine</a></nav>
   </header>
   <article class="case-study" id="syncflow" aria-labelledby="order-title">
     <p class="project-stack">NestJS · TypeScript · TypeORM · SQLite</p>
     <h2 class="section__title" id="order-title">SyncFlow Order API</h2>
-    <p>What happens when two customers try to buy the last unit? SyncFlow reserves stock and creates the order inside one database transaction. A conditional update checks the available quantity as it subtracts the reservation. If the order write fails, the reservation rolls back.</p>
+
     <div class="case-result">
       <h3>Two requests for the last unit</h3>
       <p>In a local SQLite test with one API process and one unit available, two concurrent requests produced one confirmed order.</p>
@@ -60,6 +65,8 @@
         <div><dt>Final inventory</dt><dd>0 units</dd></div>
       </dl>
     </div>
+    <ol class="transaction"><li>Check available stock</li><li>Reserve one unit</li><li>Commit the order</li></ol>
+    <p>What happens when two customers try to buy the last unit? SyncFlow reserves stock and creates the order inside one database transaction. A conditional update checks the available quantity as it subtracts the reservation. If the order write fails, the reservation rolls back.</p>
     <h3>After commit</h3>
     <p>In a separate test, confirmation delivery failed and the order remained queryable. The API logs the failure, but still waits for delivery before responding and has no durable retry.</p>
     <div class="project-links">
@@ -92,22 +99,22 @@
   </div>
   <section class="other-projects" aria-labelledby="more-title">
     <h2 class="section__title" id="more-title">Other projects</h2>
-    <article>
+    <article id="jira">
       <h3>Jira Integration API</h3>
       <p>An Express endpoint receives Jira events at <code>POST /api/jira/webhook</code>. Node.js helpers look up projects, create issues, and update their status.</p>
       <a href="https://github.com/0marii/Jira-Integration-API-with-Node.js">View Jira integration repository</a>
     </article>
-    <article>
+    <article id="locked-in">
       <h3>locked-in</h3>
       <p>A browser-based focus timer that scores study sessions and saves their history in local storage.</p>
       <div class="project-links"><a href="https://github.com/0marii/locked-in">View repository</a><a href="https://0marii.github.io/locked-in/">Try the timer</a></div>
     </article>
-    <article>
+    <article id="tdec">
       <h3>TDEC Company Website</h3>
       <p>I built a responsive marketing site for a Jordanian electromechanical services firm, organizing its services, team profiles, and contact information.</p>
-      <a href="/Images/TDEC-company.webp">View site screenshot</a>
+      <a href="/Images/TDEC-company.webp"><img src="/Images/TDEC-company.webp" loading="lazy" alt="TDEC Company website homepage">View site screenshot</a>
     </article>
-    <article>
+    <article id="wordle">
       <h3>Wordle Engine</h3>
       <p>A browser word game with keyboard input, tile feedback, and dictionary validation.</p>
       <div class="project-links"><a href="https://github.com/0marii/Wordle-game">View repository</a><a href="/games/wordle">Play the game</a></div>
@@ -125,6 +132,7 @@
         <li><a href="https://www.linkedin.com/in/mohammad-al-omari-49b99311b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/0marii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="mailto:mo.omari862@gmail.com">Email</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/certifications">Certificates</a></li>
         <li><a href="/projects">Projects</a></li>
         <li><a href="/games">Games</a></li>
@@ -132,6 +140,7 @@
     </div>
     <div class="footer__bottom">
       <p>&copy; 2026 Mohammad Al-Omari</p>
+      <button type="button" class="theme-reset" hidden>Use device theme</button>
     </div>
   </div>
 </footer>

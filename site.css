@@ -19,8 +19,9 @@
   --code-bg: var(--bg-wash);
   --code-text: var(--ink);
   --display: "Space Grotesk", "Fraunces", Georgia, serif;
-  --sans: "Space Grotesk", "Source Sans 3", "Segoe UI", sans-serif;
-  --mono: "Space Grotesk", "JetBrains Mono", Consolas, monospace;
+  --page-pad: clamp(1rem, 3vw, 2rem);
+  --sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
   --g-display: var(--display);
   --g-mono: var(--mono);
   --g-sans: "Space Grotesk", Inter, sans-serif;
@@ -45,8 +46,8 @@ html[data-theme="dark"] { color-scheme: dark; }
 .site-header { position: sticky; top: 0; z-index: 230; border-bottom: 1px solid var(--line); }
 .site-header a, .site-footer a { text-decoration: none; }
 .site-nav, .site-footer .container {
-  box-sizing: border-box; max-width: 1180px; margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 2rem); width: 100%;
+  box-sizing: border-box; max-width: 1200px; margin: 0 auto;
+  padding: 0 var(--page-pad); width: 100%;
 }
 .site-nav { position: relative; display: flex; gap: 1rem; align-items: center; min-height: 3.75rem; }
 .site-nav .nav__brand { margin-right: auto; color: var(--ink); font: 600 1.08rem var(--display); white-space: nowrap; }
@@ -127,3 +128,12 @@ body[class*="game--"] .game-header :is(.game-title, .hud-item__value, .hud-item_
 }
 body.game--flappy .flappy-hint { color: var(--muted); text-shadow: none; }
 #keyboard button, #replay { font-family: var(--sans); }
+
+.site-nav, .site-footer { font-family: var(--display); }
+.site-links .cv-link { min-height: 36px; border: 1px solid var(--line-strong); border-radius: 6px; padding-inline: .8rem; color: var(--ink); }
+.site-links a[href^="https"]::after { content: '↗'; margin-left: .2em; }
+.footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.theme-reset { border: 0; cursor: pointer; background: transparent; color: var(--ink); text-decoration: underline; font: inherit; min-height: 44px; }
+html { scroll-padding-top: 4.5rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media(max-height:650px) { body:has(.game-main,.scoreboard) .site-header { position: static; } }
