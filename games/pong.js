@@ -12,7 +12,7 @@ const overlayEmoji = document.getElementById('overlayEmoji');
 const hudScore = document.getElementById('hudScore');
 const hudBest = document.getElementById('hudBest');
 
-let paddle, ai, ball, playerScore, aiScore, best, playing, keys, raf;
+let paddle, ai, ball, playerScore, aiScore, best, playing, keys = {}, raf;
 
 function loadBest() {
   try { best = Number(localStorage.getItem('pong_best')) || 0; } catch (_) { best = 0; }
@@ -54,16 +54,20 @@ function endGame(won) {
 function update() {
   if (keys.w || keys.ArrowUp) paddle.y = Math.max(0, paddle.y - 6);
   if (keys.s || keys.ArrowDown) paddle.y = Math.min(H - paddle.h, paddle.y + 6);
-  ai.y += (ball.y - (ai.y + ai.h / 2)) * 0.09;
+  const target = ball.vx > 0 ? ball.y : H / 2;
+  ai.y += Math.max(-3.4, Math.min(3.4, target - ai.y - ai.h / 2));
   ai.y = Math.max(0, Math.min(H - ai.h, ai.y));
   ball.x += ball.vx;
   ball.y += ball.vy;
-  if (ball.y - ball.r < 0 || ball.y + ball.r > H) ball.vy *= -1;
-  if (ball.x - ball.r < 24 && ball.y > paddle.y && ball.y < paddle.y + paddle.h) {
-    ball.vx = Math.abs(ball.vx);
-    ball.vy += (ball.y - (paddle.y + paddle.h / 2)) * 0.12;
+  if (ball.y < ball.r || ball.y > H - ball.r) {
+    ball.y = Math.max(ball.r, Math.min(H - ball.r, ball.y));
+    ball.vy *= -1;
   }
-  if (ball.x + ball.r > W - 24 && ball.y > ai.y && ball.y < ai.y + ai.h) ball.vx = -Math.abs(ball.vx);
+  if (ball.vx < 0 && ball.x - ball.r < 24 && ball.y > paddle.y && ball.y < paddle.y + paddle.h) {
+    ball.vx = Math.abs(ball.vx);
+    ball.vy = (ball.y - paddle.y - paddle.h / 2) * 0.19;
+  }
+  if (ball.vx > 0 && ball.x + ball.r > W - 24 && ball.y > ai.y && ball.y < ai.y + ai.h) ball.vx = -Math.abs(ball.vx);
   if (ball.x < 0) {
     aiScore++;
     updateHud();
@@ -98,11 +102,17 @@ function draw() {
   ctx.fill();
 }
 
-function loop() {
-  if (!playing) return;
-  update();
+let previousTime = 0;
+let elapsed = 0;
+function loop(time) {
+  elapsed += previousTime ? Math.min(80, time - previousTime) : 0;
+  previousTime = time;
+  while (playing && elapsed >= 1000 / 60) {
+    update();
+    elapsed -= 1000 / 60;
+  }
   draw();
-  raf = requestAnimationFrame(loop);
+  if (playing) raf = requestAnimationFrame(loop);
 }
 
 function start() {
@@ -111,14 +121,28 @@ function start() {
   keys = {};
   startScreen.classList.add('hidden');
   overlay.classList.remove('visible');
-  loop();
+  previousTime = elapsed = 0;
+  raf = requestAnimationFrame(loop);
 }
 
 document.getElementById('startBtn').addEventListener('click', start);
-document.getElementById('againBtn').addEventListener('click', () => {
-  startScreen.classList.remove('hidden');
-  overlay.classList.remove('visible');
+document.getElementById('againBtn').addEventListener('click', start);
+window.addEventListener('keydown', (e) => {
+  if (!playing || !['w', 's', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+  e.preventDefault();
+  keys[e.key] = true;
 });
-window.addEventListener('keydown', (e) => { keys[e.key] = true; });
 window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+window.addEventListener('blur', () => { keys = {}; });
+function movePaddle(e) {
+  if (!playing) return;
+  const rect = canvas.getBoundingClientRect();
+  const y = (e.clientY - rect.top) * H / rect.height;
+  paddle.y = Math.max(0, Math.min(H - paddle.h, y - paddle.h / 2));
+}
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  movePaddle(e);
+});
+canvas.addEventListener('pointermove', movePaddle);
 loadBest();

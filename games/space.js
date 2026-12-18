@@ -9,7 +9,23 @@ const overlaySub = document.getElementById('overlaySub');
 const hudScore = document.getElementById('hudScore');
 const hudBest = document.getElementById('hudBest');
 
-let player, bullets, enemies, score, best, playing, keys, raf;
+let player, bullets, enemies, score, best, playing, keys = {};
+let pointer = null;
+let ticks = 0;
+let previousTime = 0;
+let elapsed = 0;
+const sprites = {};
+for (const [name, file] of Object.entries({
+  ship: 'playerShip1_blue', raider: 'playerShip3_orange', beam: 'laserBlue01'
+})) {
+  const img = new Image();
+  img.src = 'space-assets/' + file + '.png';
+  sprites[name] = img;
+  img.onload = () => { if (!playing) draw(); };
+}
+const stars = Array.from({length: 85}, () => ({
+  x: Math.random() * W, y: Math.random() * H, depth: 0.35 + Math.random()
+}));
 
 function loadBest() {
   try { best = Number(localStorage.getItem('space_best')) || 0; } catch (_) { best = 0; }
@@ -17,7 +33,10 @@ function loadBest() {
 }
 
 function reset() {
-  player = { x: W / 2 - 20, y: H - 70, w: 40, h: 40 };
+  player = { x: W / 2 - 25, y: H - 70, w: 50, h: 40 };
+  pointer = null;
+  previousTime = 0;
+  elapsed = 0;
   bullets = [];
   enemies = [];
   score = 0;
@@ -26,7 +45,7 @@ function reset() {
 }
 
 function spawnEnemy() {
-  enemies.push({ x: Math.random() * (W - 30), y: -30, w: 30, h: 30, vy: 2 + Math.random() * 2 });
+  enemies.push({ x: Math.random() * (W - 44), y: -40, w: 44, h: 37, vy: 2 + Math.random() * 2 });
 }
 
 function start() {
@@ -34,7 +53,8 @@ function start() {
   playing = true;
   startScreen.classList.add('hidden');
   overlay.classList.remove('visible');
-  loop();
+  spawnEnemy();
+  requestAnimationFrame(loop);
 }
 
 function gameOver() {
@@ -52,9 +72,9 @@ function update() {
   if (!playing) return;
   if (keys.ArrowLeft || keys.a) player.x = Math.max(0, player.x - 6);
   if (keys.ArrowRight || keys.d) player.x = Math.min(W - player.w, player.x + 6);
-  if (keys[' '] && bullets.length < 8) {
+  if ((keys[' '] || pointer !== null) && bullets.length < 8) {
     const last = bullets[bullets.length - 1];
-    if (!last || last.y < player.y - 20) bullets.push({ x: player.x + player.w / 2 - 2, y: player.y, w: 4, h: 12, vy: -10 });
+    if (!last || last.y < player.y - 95) bullets.push({ x: player.x + player.w / 2 - 4, y: player.y - 24, w: 8, h: 26, vy: -10 });
   }
   bullets.forEach((b) => { b.y += b.vy; });
   bullets = bullets.filter((b) => b.y > -20);
@@ -79,31 +99,83 @@ function update() {
   });
 }
 
+const sky = ctx.createLinearGradient(0, 0, W, H);
+sky.addColorStop(0, '#080d25');
+sky.addColorStop(0.55, '#162346');
+sky.addColorStop(1, '#140e2c');
+
+function paintSprite(image, object, inverted = false) {
+  const {x, y, w, h} = object;
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  if (inverted) ctx.rotate(Math.PI);
+  if (image.complete && image.naturalWidth) {
+    ctx.drawImage(image, -w / 2, -h / 2, w, h);
+  } else {
+    ctx.fillStyle = inverted ? '#fa784a' : '#67e8ff';
+    ctx.beginPath();
+    ctx.moveTo(0, -h / 2);
+    ctx.lineTo(w / 2, h / 2);
+    ctx.lineTo(0, h / 3);
+    ctx.lineTo(-w / 2, h / 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 function draw() {
-  ctx.fillStyle = '#000010';
+  ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
-  for (let i = 0; i < 40; i++) ctx.fillRect((i * 47) % W, (i * 31) % H, 2, 2);
-  ctx.fillStyle = '#00e5ff';
-  ctx.fillRect(player.x, player.y, player.w, player.h);
-  ctx.fillStyle = '#ffeb3b';
-  bullets.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-  ctx.fillStyle = '#ff5252';
-  enemies.forEach((e) => ctx.fillRect(e.x, e.y, e.w, e.h));
+  for (const star of stars) {
+    ctx.fillStyle = star.depth > 1 ? '#b6d7f9' : '#51648b';
+    ctx.beginPath();
+    ctx.arc(star.x, (star.y + ticks * star.depth) % H, star.depth, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  paintSprite(sprites.ship, player);
+  for (const enemy of enemies) paintSprite(sprites.raider, enemy, true);
+  ctx.shadowBlur = 10;
+  ctx.shadowColor = '#30dfff';
+  for (const bullet of bullets) paintSprite(sprites.beam, bullet);
+  ctx.shadowBlur = 0;
 }
 
-function loop() {
-  update();
+function loop(time) {
+  elapsed += previousTime ? Math.min(80, time - previousTime) : 0;
+  previousTime = time;
+  while (playing && elapsed >= 1000 / 60) {
+    update();
+    ticks++;
+    elapsed -= 1000 / 60;
+  }
   draw();
-  if (playing) raf = requestAnimationFrame(loop);
+  if (playing) requestAnimationFrame(loop);
 }
 
-document.getElementById('startBtn').addEventListener('click', start);
-document.getElementById('againBtn').addEventListener('click', () => {
-  cancelAnimationFrame(raf);
-  startScreen.classList.remove('hidden');
-  start();
+function steer(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * W / rect.width;
+  player.x = Math.max(0, Math.min(W - player.w, x - player.w / 2));
+}
+canvas.addEventListener('pointerdown', (event) => {
+  if (!playing || pointer !== null) return;
+  pointer = event.pointerId;
+  canvas.setPointerCapture(pointer);
+  steer(event);
 });
-window.addEventListener('keydown', (e) => { keys[e.key] = true; if (e.key === ' ') e.preventDefault(); });
+canvas.addEventListener('pointermove', (event) => {
+  if (event.pointerId === pointer) steer(event);
+});
+canvas.addEventListener('lostpointercapture', () => { pointer = null; });
+window.addEventListener('blur', () => { keys = {}; pointer = null; });
+window.addEventListener('keydown', (e) => {
+  if (!playing || !['a', 'd', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) return;
+  e.preventDefault();
+  keys[e.key] = true;
+});
 window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+document.getElementById('startBtn').addEventListener('click', start);
+document.getElementById('againBtn').addEventListener('click', start);
 loadBest();
+reset();
+draw();

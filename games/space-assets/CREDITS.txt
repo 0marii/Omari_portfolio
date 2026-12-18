@@ -1,0 +1,3 @@
+Space Shooter Redux artwork by Kenney (CC0).
+https://kenney.nl/assets/space-shooter-redux
+PNG source: https://github.com/pythonarcade/arcade/tree/development/arcade/resources/assets/images/space_shooter

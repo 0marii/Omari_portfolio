@@ -87,7 +87,7 @@
     "title": "Tic-Tac-Toe",
     "genre": "Strategy",
     "icon": "❌",
-    "desc": "Unbeatable minimax AI or two-player.",
+    "desc": "Play against the minimax AI.",
     "tags": [
       "DOM",
       "AI"
@@ -110,7 +110,7 @@
     "title": "Space Shooter",
     "genre": "Action",
     "icon": "🚀",
-    "desc": "Blast aliens, grab power-ups.",
+    "desc": "Steer your fighter and blast incoming raiders.",
     "tags": [
       "Canvas",
       "Action"

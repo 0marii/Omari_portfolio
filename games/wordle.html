@@ -6,70 +6,65 @@
   <meta name="author" content="Mohammad Al-Omari"/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://omari.vercel.app/games/wordle"/>
-  <meta property="og:title" content="Wordle — M.GAMES"/>
+  <meta property="og:title" content="Word Masters — M.GAMES"/>
   <meta property="og:description" content="Guess the 5-letter word in 6 tries."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://omari.vercel.app/games/wordle"/>
   <link rel="icon" type="image/png" href="/Images/logo.png"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wordle — M.GAMES</title>
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="game-skins.css" />
+  <title>Word Masters — M.GAMES</title>
+  <link rel="stylesheet" href="wordle.css" />
   <meta property="og:image" content="https://omari.vercel.app/Images/wordle-game.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wordle — M.GAMES">
+  <meta name="twitter:title" content="Word Masters — M.GAMES">
   <meta name="twitter:description" content="Guess the 5-letter word in 6 tries.">
   <meta name="twitter:image" content="https://omari.vercel.app/Images/wordle-game.jpg">
 </head>
-<body class="game--wordle">
-  <div class="g-noise" aria-hidden="true"></div>
-
-  <!-- Header -->
-  <header class="game-header">
-    <div class="game-header__inner">
-      <a href="/games" class="game-back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        Back
-      </a>
-      <span class="game-title">WORDLE</span>
-      <div class="game-hud">
-        <div class="hud-item">
-          <span class="hud-item__label">Score</span>
-          <span class="hud-item__value" id="hudScore">0</span>
-        </div>
-        <div class="hud-item">
-          <span class="hud-item__label">Streak</span>
-          <span class="hud-item__value" id="hudStreak">0</span>
-        </div>
-      </div>
+<body>
+    <header class="navbar">
+      <a class="back" href="/games/">Back to games</a>
+      <h1 class="brand">Word Masters</h1>
+    </header>
+    <main>
+    <div class="info-bar" aria-label="Loading">
+      <div class="spiral">🌀</div>
     </div>
-  </header>
-
-  <!-- Main -->
-  <main class="game-main">
-    <div id="board" role="grid" aria-label="Wordle board"></div>
-    <div id="message" role="status" aria-live="polite"></div>
-    <div id="keyboard" role="group" aria-label="On-screen keyboard"></div>
-  </main>
-
-  <!-- Win/Lose Overlay -->
-  <div class="game-overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
-    <div class="game-overlay__box">
-      <span class="game-overlay__emoji" id="overlayEmoji">🎉</span>
-      <div class="game-overlay__title" id="overlayTitle">You got it!</div>
-      <div class="game-overlay__sub" id="overlaySub">The word was</div>
-      <span id="overlayWord"></span>
-      <span class="game-overlay__score" id="overlayScore"></span>
-      <div class="game-overlay__actions">
-        <button class="g-btn g-btn--primary" id="playAgainBtn">Play Again</button>
-        <a href="/games" class="g-btn g-btn--outline">← Back to Games</a>
-      </div>
+    <div class="scoreboard">
+      <div class="scoreboard-letter" id="letter-0"></div>
+      <div class="scoreboard-letter" id="letter-1"></div>
+      <div class="scoreboard-letter" id="letter-2"></div>
+      <div class="scoreboard-letter" id="letter-3"></div>
+      <div class="scoreboard-letter" id="letter-4"></div>
+      <div class="scoreboard-letter" id="letter-5"></div>
+      <div class="scoreboard-letter" id="letter-6"></div>
+      <div class="scoreboard-letter" id="letter-7"></div>
+      <div class="scoreboard-letter" id="letter-8"></div>
+      <div class="scoreboard-letter" id="letter-9"></div>
+      <div class="scoreboard-letter" id="letter-10"></div>
+      <div class="scoreboard-letter" id="letter-11"></div>
+      <div class="scoreboard-letter" id="letter-12"></div>
+      <div class="scoreboard-letter" id="letter-13"></div>
+      <div class="scoreboard-letter" id="letter-14"></div>
+      <div class="scoreboard-letter" id="letter-15"></div>
+      <div class="scoreboard-letter" id="letter-16"></div>
+      <div class="scoreboard-letter" id="letter-17"></div>
+      <div class="scoreboard-letter" id="letter-18"></div>
+      <div class="scoreboard-letter" id="letter-19"></div>
+      <div class="scoreboard-letter" id="letter-20"></div>
+      <div class="scoreboard-letter" id="letter-21"></div>
+      <div class="scoreboard-letter" id="letter-22"></div>
+      <div class="scoreboard-letter" id="letter-23"></div>
+      <div class="scoreboard-letter" id="letter-24"></div>
+      <div class="scoreboard-letter" id="letter-25"></div>
+      <div class="scoreboard-letter" id="letter-26"></div>
+      <div class="scoreboard-letter" id="letter-27"></div>
+      <div class="scoreboard-letter" id="letter-28"></div>
+      <div class="scoreboard-letter" id="letter-29"></div>
     </div>
-  </div>
-
-  <script src="wordle.js"></script>
-<script src="game-ui.js"></script>
-</body>
+    <p id="message" role="status"></p>
+    <div id="keyboard" aria-label="Letter keyboard"></div>
+    <button hidden id="replay" type="button">Play again</button>
+    </main>
+    <script src="wordle.js"></script>
+  </body>
 </html>

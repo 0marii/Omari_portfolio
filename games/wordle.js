@@ -1,372 +1,232 @@
-'use strict';
+const ANSWER_LENGTH = 5;
+const ROUNDS = 6;
+const letters = document.querySelectorAll(".scoreboard-letter");
+const loadingDiv = document.querySelector(".info-bar");
 
-/* ============================================================
-   WORDLE — game logic
-   ============================================================ */
+const message = document.getElementById("message");
+const replay = document.getElementById("replay");
+const practiceWords = ["APPLE", "BREAD", "CHAIR", "DANCE", "EAGLE", "FLAME", "GRAPE", "HOUSE", "LEMON", "MUSIC", "OCEAN", "RIVER", "STONE", "TIGER", "WATER"];
+async function requestWord(path, options = {}) {
+  const response = await fetch("https://words.dev-apis.com/" + path, {
+    ...options, signal: AbortSignal.timeout(4500), cache: "no-store"
+  });
+  if (!response.ok) throw new Error("Word service unavailable");
+  return response.json();
+}
+async function init() {
+  // the state for the app
+  let currentRow = 0;
+  let currentGuess = "";
+  let done = false;
+  let isLoading = true;
 
-const WORDS = [
-  'apple','bread','chair','dance','eagle','flame','grape','house',
-  'input','judge','knife','lemon','music','night','ocean','paint',
-  'queen','river','stone','tiger','uncle','vague','water','xerox',
-  'yacht','zebra','blank','brave','charm','crisp','drift','elite',
-  'flair','gloom','harsh','image','joker','kiosk','lucky','melon',
-  'nerve','orbit','pearl','quest','radar','salve','tidal','unity',
-  'vivid','waltz'
-];
-
-const KEYBOARD_ROWS = [
-  ['Q','W','E','R','T','Y','U','I','O','P'],
-  ['A','S','D','F','G','H','J','K','L'],
-  ['ENTER','Z','X','C','V','B','N','M','⌫']
-];
-
-const MAX_GUESSES = 6;
-const WORD_LENGTH = 5;
-const STATE = { IDLE: 'IDLE', PLAYING: 'PLAYING', REVEALING: 'REVEALING', WIN: 'WIN', LOSE: 'LOSE' };
-
-/* ── DOM refs ─────────────────────────────────────────────── */
-const board        = document.getElementById('board');
-const keyboard     = document.getElementById('keyboard');
-const message      = document.getElementById('message');
-const overlay      = document.getElementById('overlay');
-const overlayEmoji = document.getElementById('overlayEmoji');
-const overlayTitle = document.getElementById('overlayTitle');
-const overlaySub   = document.getElementById('overlaySub');
-const overlayWord  = document.getElementById('overlayWord');
-const overlayScore = document.getElementById('overlayScore');
-const playAgainBtn = document.getElementById('playAgainBtn');
-const hudScore     = document.getElementById('hudScore');
-const hudStreak    = document.getElementById('hudStreak');
-
-/* ── Persistent state ─────────────────────────────────────── */
-let score  = 0;
-let streak = 0;
-
-function loadStats() {
+  // nab the word of the day
+  let word;
+  let practice = false;
   try {
-    const s = JSON.parse(localStorage.getItem('wordle_stats') || '{}');
-    score  = Number(s.score)  || 0;
-    streak = Number(s.streak) || 0;
-  } catch (_) {}
-}
-
-function saveStats() {
-  try {
-    localStorage.setItem('wordle_stats', JSON.stringify({ score, streak }));
-  } catch (_) {}
-}
-
-/* ── Game state ───────────────────────────────────────────── */
-let targetWord   = '';
-let currentRow   = 0;
-let currentCol   = 0;
-let currentGuess = [];
-let gameState    = STATE.IDLE;
-let tiles        = [];   // tiles[row][col]
-let keyEls       = {};   // letter → <button>
-
-/* ── Initialise ───────────────────────────────────────────── */
-function init() {
-  loadStats();
-  updateHUD();
-  buildBoard();
-  buildKeyboard();
-  startGame();
-}
-
-function startGame() {
-  targetWord   = WORDS[Math.floor(Math.random() * WORDS.length)];
-  currentRow   = 0;
-  currentCol   = 0;
-  currentGuess = [];
-  gameState    = STATE.PLAYING;
-
-  // Reset board tiles
-  for (let r = 0; r < MAX_GUESSES; r++) {
-    for (let c = 0; c < WORD_LENGTH; c++) {
-      const tile = tiles[r][c];
-      tile.textContent = '';
-      tile.dataset.state = 'empty';
-      tile.dataset.letter = '';
-    }
+    const result = await requestWord("word-of-the-day");
+    if (typeof result.word !== "string" || !/^[a-z]{5}$/i.test(result.word)) throw new Error("Invalid puzzle");
+    word = result.word.toUpperCase();
+  } catch {
+    practice = true;
+    word = practiceWords[Math.floor(Math.random() * practiceWords.length)];
+    message.textContent = "Offline practice. Enter any five letters.";
   }
+  const wordParts = word.split("");
+  isLoading = false;
+  setLoading(isLoading);
 
-  // Reset keyboard key colors
-  Object.values(keyEls).forEach(k => {
-    delete k.dataset.state;
-  });
-
-  hideOverlay();
-  clearMessage();
-}
-
-/* ── Board construction ───────────────────────────────────── */
-function buildBoard() {
-  board.innerHTML = '';
-  tiles = [];
-
-  for (let r = 0; r < MAX_GUESSES; r++) {
-    const row = document.createElement('div');
-    row.className = 'tile-row';
-    row.setAttribute('role', 'row');
-    const rowTiles = [];
-
-    for (let c = 0; c < WORD_LENGTH; c++) {
-      const tile = document.createElement('div');
-      tile.className = 'tile';
-      tile.dataset.state = 'empty';
-      tile.setAttribute('role', 'gridcell');
-      tile.setAttribute('aria-label', 'empty');
-      row.appendChild(tile);
-      rowTiles.push(tile);
-    }
-
-    board.appendChild(row);
-    tiles.push(rowTiles);
-  }
-}
-
-/* ── Keyboard construction ────────────────────────────────── */
-function buildKeyboard() {
-  keyboard.innerHTML = '';
-  keyEls = {};
-
-  KEYBOARD_ROWS.forEach(row => {
-    const rowEl = document.createElement('div');
-    rowEl.className = 'key-row';
-
-    row.forEach(label => {
-      const btn = document.createElement('button');
-      btn.className = 'key';
-      btn.textContent = label;
-      btn.setAttribute('aria-label', label === '⌫' ? 'backspace' : label);
-
-      if (label === 'ENTER' || label === '⌫') {
-        btn.classList.add('wide');
-      } else {
-        keyEls[label] = btn;
-      }
-
-      btn.addEventListener('click', () => handleKey(label));
-      rowEl.appendChild(btn);
-    });
-
-    keyboard.appendChild(rowEl);
-  });
-}
-
-/* ── Input handling ───────────────────────────────────────── */
-function handleKey(key) {
-  if (gameState !== STATE.PLAYING) return;
-
-  if (key === 'ENTER') {
-    submitGuess();
-  } else if (key === '⌫' || key === 'Backspace') {
-    deleteLetter();
-  } else if (/^[A-Za-z]$/.test(key)) {
-    addLetter(key.toUpperCase());
-  }
-}
-
-function addLetter(letter) {
-  if (currentCol >= WORD_LENGTH) return;
-  const tile = tiles[currentRow][currentCol];
-  tile.textContent = letter;
-  tile.dataset.state = 'filled';
-  tile.dataset.letter = letter;
-  tile.setAttribute('aria-label', letter);
-
-  tile.classList.remove('pop');
-  // Force reflow to restart animation
-  void tile.offsetWidth;
-  tile.classList.add('pop');
-
-  currentGuess.push(letter);
-  currentCol++;
-}
-
-function deleteLetter() {
-  if (currentCol <= 0) return;
-  currentCol--;
-  currentGuess.pop();
-  const tile = tiles[currentRow][currentCol];
-  tile.textContent = '';
-  tile.dataset.state = 'empty';
-  tile.dataset.letter = '';
-  tile.setAttribute('aria-label', 'empty');
-}
-
-function submitGuess() {
-  if (currentCol < WORD_LENGTH) {
-    showMessage('Not enough letters');
-    shakeRow(currentRow);
-    return;
-  }
-
-  const guess = currentGuess.join('').toLowerCase();
-  if (!WORDS.includes(guess)) {
-    showMessage('Not in word list');
-    shakeRow(currentRow);
-    return;
-  }
-  revealRow(guess);
-}
-
-/* ── Reveal ───────────────────────────────────────────────── */
-function revealRow(guess) {
-  gameState = STATE.REVEALING;
-
-  const result = scoreGuess(guess, targetWord);
-  const row    = currentRow;
-
-  // Animate each tile with staggered delay
-  result.forEach((state, col) => {
-    const tile  = tiles[row][col];
-    const delay = col * 300; // ms between each tile
-
-    setTimeout(() => {
-      tile.classList.add('revealing');
-
-      // At the midpoint of the flip (90°), apply the color
-      setTimeout(() => {
-        tile.dataset.state = state;
-      }, 250);
-
-      tile.addEventListener('animationend', () => {
-        tile.classList.remove('revealing');
-      }, { once: true });
-    }, delay);
-  });
-
-  // After all tiles finish animating
-  const totalDuration = (WORD_LENGTH - 1) * 300 + 500 + 50;
-
-  setTimeout(() => {
-    // Update keyboard colors
-    result.forEach((state, col) => {
-      const letter = guess[col].toUpperCase();
-      const keyEl  = keyEls[letter];
-      if (!keyEl) return;
-
-      const priority = { correct: 3, present: 2, absent: 1 };
-      const current  = priority[keyEl.dataset.state] || 0;
-      if ((priority[state] || 0) > current) {
-        keyEl.dataset.state = state;
-      }
-    });
-
-    const won = result.every(s => s === 'correct');
-    currentRow++;
-
-    if (won) {
-      score++;
-      streak++;
-      saveStats();
-      updateHUD();
-      gameState = STATE.WIN;
-      setTimeout(() => showOverlay(true, guess), 400);
-    } else if (currentRow >= MAX_GUESSES) {
-      streak = 0;
-      saveStats();
-      updateHUD();
-      gameState = STATE.LOSE;
-      setTimeout(() => showOverlay(false, targetWord), 400);
+  // user adds a letter to the current guess
+  function addLetter(letter) {
+    if (currentGuess.length < ANSWER_LENGTH) {
+      currentGuess += letter;
     } else {
-      currentCol   = 0;
-      currentGuess = [];
-      gameState    = STATE.PLAYING;
+      currentGuess = currentGuess.substring(0, currentGuess.length - 1) + letter;
     }
-  }, totalDuration);
-}
 
-/* ── Scoring ──────────────────────────────────────────────── */
-function scoreGuess(guess, target) {
-  const result      = Array(WORD_LENGTH).fill('absent');
-  const targetLeft  = target.split('');
-  const guessLeft   = guess.split('');
+    letters[currentRow * ANSWER_LENGTH + currentGuess.length - 1].innerText =
+      letter;
+  }
 
-  // First pass: correct positions
-  for (let i = 0; i < WORD_LENGTH; i++) {
-    if (guessLeft[i] === targetLeft[i]) {
-      result[i]    = 'correct';
-      targetLeft[i] = null;
-      guessLeft[i]  = null;
+  // use tries to enter a guess
+  async function commit() {
+    if (currentGuess.length !== ANSWER_LENGTH) {
+      // do nothing
+      return;
+    }
+
+    // check the API to see if it's a valid word
+    // skip this step if you're not checking for valid words
+    isLoading = true;
+    setLoading(isLoading);
+    let validWord = true;
+    try {
+      if (!practice) {
+        const result = await requestWord("validate-word", {
+          method: "POST", body: JSON.stringify({ word: currentGuess })
+        });
+        if (typeof result.validWord !== "boolean") throw new Error("Invalid validation response");
+        validWord = result.validWord;
+      }
+    } catch {
+      message.textContent = "Word check unavailable. Press Enter to retry.";
+      return;
+    } finally {
+      isLoading = false;
+      setLoading(false);
+    }
+
+    // not valid, mark the word as invalid and return
+    if (!validWord) {
+      message.textContent = "Unknown word. Try another guess.";
+      markInvalidWord();
+      return;
+    }
+
+    if (!practice) message.textContent = "";
+    const guessParts = currentGuess.split("");
+    const map = makeMap(wordParts);
+    let allRight = true;
+
+    // first pass just finds correct letters so we can mark those as
+    // correct first
+    for (let i = 0; i < ANSWER_LENGTH; i++) {
+      if (guessParts[i] === wordParts[i]) {
+        // mark as correct
+        letters[currentRow * ANSWER_LENGTH + i].classList.add("correct");
+        map[guessParts[i]]--;
+      }
+    }
+
+    // second pass finds close and wrong letters
+    // we use the map to make sure we mark the correct amount of
+    // close letters
+    for (let i = 0; i < ANSWER_LENGTH; i++) {
+      if (guessParts[i] === wordParts[i]) {
+        // do nothing
+      } else if (map[guessParts[i]] && map[guessParts[i]] > 0) {
+        // mark as close
+        allRight = false;
+        letters[currentRow * ANSWER_LENGTH + i].classList.add("close");
+        map[guessParts[i]]--;
+      } else {
+        // wrong
+        allRight = false;
+        letters[currentRow * ANSWER_LENGTH + i].classList.add("wrong");
+      }
+    }
+
+    currentRow++;
+    currentGuess = "";
+    if (allRight) {
+      // win
+      message.textContent = "You win!";
+      replay.hidden = false;
+      document.querySelector(".brand").classList.add("winner");
+      done = true;
+    } else if (currentRow === ROUNDS) {
+      // lose
+      message.textContent = "The word was " + word + ".";
+      replay.hidden = false;
+      done = true;
     }
   }
 
-  // Second pass: present but wrong position
-  for (let i = 0; i < WORD_LENGTH; i++) {
-    if (guessLeft[i] === null) continue;
-    const idx = targetLeft.indexOf(guessLeft[i]);
-    if (idx !== -1) {
-      result[i]      = 'present';
-      targetLeft[idx] = null;
+  // user hits backspace, if the the length of the string is 0 then do
+  // nothing
+  function backspace() {
+    currentGuess = currentGuess.substring(0, currentGuess.length - 1);
+    letters[currentRow * ANSWER_LENGTH + currentGuess.length].innerText = "";
+  }
+
+  // let the user know that their guess wasn't a real word
+  // skip this if you're not doing guess validation
+  function markInvalidWord() {
+    for (let i = 0; i < ANSWER_LENGTH; i++) {
+      letters[currentRow * ANSWER_LENGTH + i].classList.remove("invalid");
+
+      // long enough for the browser to repaint without the "invalid class" so we can then add it again
+      setTimeout(
+        () => letters[currentRow * ANSWER_LENGTH + i].classList.add("invalid"),
+        10
+      );
     }
   }
 
-  return result;
+  // listening for event keys and routing to the right function
+  // we listen on keydown so we can catch Enter and Backspace
+  function handleKeyPress(action) {
+    if (done || isLoading) {
+      // do nothing;
+      return;
+    }
+
+
+
+    if (action === "Enter") {
+      commit();
+    } else if (action === "Backspace") {
+      backspace();
+    } else if (isLetter(action)) {
+      addLetter(action.toUpperCase());
+    } else {
+      // do nothing
+    }
+  }
+  document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || done || isLoading) return;
+    if (event.key === "Enter" && event.target.closest("a, button")) return;
+    if (event.key === "Backspace" || event.key === "Enter") event.preventDefault();
+    handleKeyPress(event.key);
+  });
+  for (const keys of ["QWERTYUIOP", "ASDFGHJKL", ["Enter", ..."ZXCVBNM", "Backspace"]]) {
+    const row = document.createElement("div");
+    row.className = "key-row";
+    for (const key of keys) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = key === "Backspace" ? "⌫" : key;
+      button.setAttribute("aria-label", key);
+      if (key.length > 1) button.className = "wide";
+      button.onclick = event => {
+        handleKeyPress(key);
+        // After a pointer tap, physical Enter should submit the current guess.
+        // Keep focus for players navigating the keys with Tab and Enter.
+        if (event.detail > 0) button.blur();
+      };
+      row.append(button);
+    }
+    document.getElementById("keyboard").append(row);
+  }
+  replay.onclick = () => location.reload();
 }
 
-/* ── Row shake ────────────────────────────────────────────── */
-function shakeRow(rowIndex) {
-  const rowEl = board.children[rowIndex];
-  if (!rowEl) return;
-  rowEl.classList.remove('shake');
-  void rowEl.offsetWidth;
-  rowEl.classList.add('shake');
-  rowEl.addEventListener('animationend', () => rowEl.classList.remove('shake'), { once: true });
+// a little function to check to see if a character is alphabet letter
+// this uses regex (the /[a-zA-Z]/ part) but don't worry about it
+// you can learn that later and don't need it too frequently
+function isLetter(letter) {
+  return /^[a-zA-Z]$/.test(letter);
 }
 
-/* ── Message ──────────────────────────────────────────────── */
-let messageTimer = null;
-
-function showMessage(text, duration = 1800) {
-  message.textContent = text;
-  message.classList.add('show');
-  clearTimeout(messageTimer);
-  messageTimer = setTimeout(clearMessage, duration);
+// show the loading spinner when needed
+function setLoading(isLoading) {
+  loadingDiv.classList.toggle("hidden", !isLoading);
 }
 
-function clearMessage() {
-  message.classList.remove('show');
+// takes an array of letters (like ['E', 'L', 'I', 'T', 'E']) and creates
+// an object out of it (like {E: 2, L: 1, T: 1}) so we can use that to
+// make sure we get the correct amount of letters marked close instead
+// of just wrong or correct
+function makeMap(array) {
+  const obj = {};
+  for (let i = 0; i < array.length; i++) {
+    if (obj[array[i]]) {
+      obj[array[i]]++;
+    } else {
+      obj[array[i]] = 1;
+    }
+  }
+  return obj;
 }
 
-/* ── Overlay ──────────────────────────────────────────────── */
-function showOverlay(won, word) {
-  overlayEmoji.textContent  = won ? '🎉' : '💔';
-  overlayTitle.textContent  = won ? 'You got it!' : 'Better luck next time';
-  overlayTitle.className    = 'game-overlay__title ' + (won ? 'game-overlay__title--win' : 'game-overlay__title--lose');
-  overlaySub.textContent    = won ? 'Brilliant! The word was:' : 'The word was:';
-  overlayWord.textContent   = word.toUpperCase();
-  overlayScore.textContent  = won ? `Score: ${score} · Streak: ${streak}` : `Streak reset — Score: ${score}`;
-  overlay.classList.add('visible');
-}
-
-function hideOverlay() {
-  overlay.classList.remove('visible');
-}
-
-/* ── HUD ──────────────────────────────────────────────────── */
-function updateHUD() {
-  hudScore.textContent  = score;
-  hudStreak.textContent = streak;
-}
-
-/* ── Physical keyboard ────────────────────────────────────── */
-function onKeyDown(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'Enter')     { handleKey('ENTER');     return; }
-  if (e.key === 'Backspace') { handleKey('⌫');         return; }
-  if (e.key === 'Delete')    { handleKey('⌫');         return; }
-  handleKey(e.key);
-}
-
-document.addEventListener('keydown', onKeyDown);
-
-/* ── Play Again ───────────────────────────────────────────── */
-playAgainBtn.addEventListener('click', () => {
-  startGame();
-});
-
-/* ── Boot ─────────────────────────────────────────────────── */
 init();

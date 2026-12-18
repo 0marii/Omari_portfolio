@@ -39,7 +39,7 @@ function buildDeck() {
 }
 
 function renderBoard() {
-  boardEl.style.gridTemplateColumns = `repeat(${cols}, minmax(56px, 1fr))`;
+  boardEl.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
   boardEl.innerHTML = '';
   cards.forEach((c, i) => {
     const el = document.createElement('button');

@@ -24,9 +24,8 @@ function reset() {
 }
 
 function flap() {
-  if (state === STATE.IDLE) { state = STATE.PLAYING; reset(); }
-  if (state === STATE.PLAYING) bird.vy = -6.5;
-  if (state === STATE.OVER) { state = STATE.PLAYING; reset(); }
+  if (state !== STATE.PLAYING) { reset(); state = STATE.PLAYING; }
+  bird.vy = -6.5;
 }
 
 function spawnPipe() {
@@ -70,7 +69,20 @@ function draw() {
   ctx.beginPath(); ctx.arc(70, bird.y, bird.r, 0, Math.PI * 2);
   ctx.fillStyle = '#f7dc6f'; ctx.fill();
   ctx.strokeStyle = '#e6b800'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.fillRect(78, bird.y - 5, 9, 9);
+  ctx.fillStyle = '#cc802f';
+  ctx.beginPath();
+  ctx.ellipse(62, bird.y + 2, 10, 5, bird.vy < 0 ? -0.5 : 0.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#e67a39';
+  ctx.beginPath();
+  ctx.moveTo(83, bird.y);
+  ctx.lineTo(94, bird.y + 3);
+  ctx.lineTo(83, bird.y + 6);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(80, bird.y - 4, 5, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#000'; ctx.fillRect(82, bird.y - 3, 3, 3);
   if (state === STATE.IDLE) {
     ctx.fillStyle = 'rgba(240,240,255,0.9)'; ctx.font = 'bold 22px JetBrains Mono, monospace';
@@ -82,10 +94,21 @@ function draw() {
   }
 }
 
-function loop() { update(); draw(); requestAnimationFrame(loop); }
+let previousTime = 0;
+let elapsed = 0;
+function loop(time) {
+  elapsed += previousTime ? Math.min(80, time - previousTime) : 0;
+  previousTime = time;
+  while (elapsed >= 1000 / 60) {
+    update();
+    elapsed -= 1000 / 60;
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
 
 canvas.addEventListener('click', flap);
 canvas.addEventListener('touchstart', (e) => { e.preventDefault(); flap(); }, { passive: false });
 window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); flap(); } });
 
-loadBest(); reset(); loop();
+loadBest(); reset(); requestAnimationFrame(loop);

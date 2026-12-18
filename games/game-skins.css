@@ -649,3 +649,28 @@ body.game--dice-wars .canvas-wrap {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
   background: #2d6a4f;
 }
+
+/* Keep start overlays inside their playfields and respect game state. */
+.game-main [hidden], .game-main #startScreen.hidden { display: none !important; }
+.game-overlay:not(.visible) { visibility: hidden; }
+.canvas-wrap, .canvas-wrapper, #canvasWrapper { position: relative; max-width: 100%; }
+.game-main canvas { display: block; max-width: 100%; height: auto; touch-action: none; }
+body.game--connect4 #board, body.game--tictactoe #grid, body.game--whack .mole-grid { width: 100%; }
+body.game--tictactoe #grid { gap: 3px; }
+body.game--tictactoe .game-overlay { color: #fff; }
+body.game--memory #board { display: grid; width: min(100%, 480px); gap: 6px; }
+body.game--memory .card { min-width: 0; }
+body.game--2048 .board { touch-action: none; }
+body.game--space .canvas-wrap { width: min(100%, 480px, 65svh); }
+body.game--space .canvas-wrap canvas { width: 100%; }
+body.game--space #startScreen { background: rgba(4, 9, 31, .65); }
+body.game--tetris .pause-badge { position: absolute; top: 45%; width: 100%; padding: .5rem; text-align: center; background: #141427; }
+.mobile-controls, #dpad { display: flex; gap: .3rem; justify-content: center; flex-wrap: wrap; }
+.mob-btn, .dpad-btn { min-width: 44px; min-height: 44px; border-radius: 8px; }
+@media (max-width: 600px) {
+  body.game--tetris .mobile-controls { order: 1; width: 100%; }
+  body.game--tetris .side-panel { order: 2; }
+  body.game--wordle .key-row { gap: 3px; }
+  body.game--wordle .key { flex: 1; min-width: 0; max-width: 44px; padding: 0; }
+  body.game--wordle .key.wide { flex: 1.6; min-width: 0; max-width: 66px; }
+}

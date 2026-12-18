@@ -52,6 +52,7 @@ function slide(row) {
 }
 
 function showWin2048() {
+  gameOver = true;
   overlay.classList.add('visible');
   overlayTitle.textContent = 'You reached 2048!';
 }

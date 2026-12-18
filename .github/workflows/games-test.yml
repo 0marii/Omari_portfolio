@@ -3,6 +3,8 @@ name: Games Tests
 on:
   push:
     paths:
+      - '.github/workflows/games-test.yml'
+      - 'package-lock.json'
       - 'games/**'
       - 'index.html'
       - 'script.js'
@@ -15,6 +17,8 @@ on:
       - 'playwright.config.js'
   pull_request:
     paths:
+      - '.github/workflows/games-test.yml'
+      - 'package-lock.json'
       - 'games/**'
       - 'index.html'
       - 'script.js'
@@ -24,22 +28,23 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - run: npm test
 
   e2e:
     runs-on: ubuntu-latest
+    # Match the Playwright version in package-lock.json.
+    container: mcr.microsoft.com/playwright:v1.60.0-noble
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npx playwright install chromium
       - run: npm run test:e2e
