@@ -3,10 +3,103 @@ import { test, expect } from '@playwright/test';
 test('homepage loads', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#hero-heading')).toBeVisible();
-  await expect(page.locator('#playground')).toBeVisible();
+  await expect(page.locator('#playground')).toHaveCount(0);
+  const gamesLink = page.getByRole('link', { name: 'Games', exact: true });
+  await expect(page.locator('footer').getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/games/');
+  await page.getByRole('navigation').getByRole('link', { name: 'Games' }).click();
+  await expect(page).toHaveURL(/\/games\/$/);
+  await page.locator('.g-back-link').click();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.getByRole('button', { name: 'Toggle menu' }).click();
+  await gamesLink.and(page.locator('#nav-drawer a')).click();
+  await expect(page.locator('.g-grid')).toBeVisible();
 });
 
 test('404 page loads', async ({ page }) => {
   const res = await page.goto('/this-page-does-not-exist', { waitUntil: 'domcontentloaded' });
   expect(res?.status()).toBe(404);
+});
+
+test('archive navigation works on mobile and each award opens', async ({ page, request }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Toggle menu' }).click();
+  await page.locator('#nav-drawer').getByRole('link', { name: 'Certificates' }).click();
+  await expect(page).toHaveURL(/\/certifications$/);
+  await page.reload();
+  const awards = page.locator('.award');
+  await expect(awards).toHaveCount(27);
+  await expect(awards.first().getByRole('heading')).toHaveText('REST API Design');
+  const links = await awards.getByRole('link', { name: /^View certificate/ }).evaluateAll(
+    anchors => anchors.map(anchor => anchor.href)
+  );
+  expect(new Set(links).size).toBe(27);
+  for (const link of links) {
+    const file = await request.get(link);
+    expect(file.status()).toBe(200);
+    expect(file.headers()['content-type']).toMatch(/application\/pdf|image\/png/);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('link', { name: 'Back to portfolio' }).first().click();
+  const cv = await request.get(await page.locator('.hero__actions').getByText('View CV').getAttribute('href'));
+  expect(cv.headers()['content-type']).toBe('application/pdf');
+  await page.getByRole('link', { name: 'Explore the order API' }).click();
+  await expect(page).toHaveURL(/\/projects#syncflow$/);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  test('featured cards expand and link to their project on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    const slugs = ['syncflow', 'lead-scanner', 'smoking-cessation-clinic'];
+    for (const [index, slug] of slugs.entries()) {
+      await page.goto('/');
+      const card = page.locator('.project-preview details').nth(index);
+      const summary = card.locator('summary');
+      await expect(card.getByRole('link')).toBeHidden();
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await expect(card.getByRole('link')).toBeVisible();
+      await page.keyboard.press('Enter');
+      await expect(card.getByRole('link')).toBeHidden();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      await expect(card.getByRole('link')).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL('/projects#' + slug);
+      await expect(page.locator('#' + slug)).toBeInViewport();
+    }
+    await page.goto('/');
+    await page.getByRole('link', { name: 'View all projects' }).press('Enter');
+    await expect(page).toHaveURL('/projects');
+  });
+
+  test('archive and group links work with a keyboard', async ({ page }) => {
+    await page.goto('/certifications');
+    await page.keyboard.press('Tab');
+    await expect(page.getByText('Skip to certificates')).toBeFocused();
+    await page.keyboard.press('Enter');
+    const group = page.getByRole('navigation', { name: 'Certificate groups' })
+      .getByRole('link', { name: 'Design and search' });
+    await group.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#design$/);
+    await expect(page.locator('.award').last()).toBeVisible();
+  });
+});
+
+test('projects page links to GitHub and supports previous bookmarks', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects' }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.getByRole('link', { name: 'View my GitHub profile' })).toHaveAttribute('href', 'https://github.com/0marii');
+  await expect(page.locator('main article > h2, .other-projects article > h3')).toHaveText([
+    'SyncFlow Order API', 'Lead Scanner', 'Smoking Cessation Clinic', 'Jira Integration API',
+    'locked-in', 'TDEC Company Website', 'Wordle Engine',
+  ]);
+  await expect(page.getByRole('link', { name: 'View Lead Scanner repository' }))
+    .toHaveAttribute('href', 'https://github.com/0marii/lead-scanner');
+  await page.goto('/#syncflow');
+  await expect(page).toHaveURL(/\/projects#syncflow$/);
+  await expect(page.getByRole('heading', { name: 'SyncFlow Order API' })).toBeVisible();
 });

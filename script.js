@@ -1,6 +1,6 @@
 /**
  * Mohammed Al-Omari — Portfolio
- * Mobile nav · smooth anchors · header scroll · reveal · project modal
+ * Mobile nav · smooth anchors · header scroll · reveal
  */
 (function () {
   'use strict';
@@ -40,16 +40,6 @@
 
   const navLinks = document.querySelectorAll('.nav__menu a[href^="#"]');
 
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const id = link.getAttribute('href').slice(1);
-      if (!id) return;
-      const target = document.getElementById(id);
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    });
-  });
 
   if (header) {
     const onScroll = () => {
@@ -96,93 +86,13 @@
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* —— Project modal —— */
-  const modal = document.getElementById('project-modal');
-  const modalMeta = document.getElementById('project-modal-meta');
-  const modalTitle = document.getElementById('project-modal-title');
-  const modalTeaser = document.getElementById('project-modal-teaser');
-  const modalBody = document.getElementById('project-modal-body');
-  const modalDialog = modal && modal.querySelector('.project-modal__dialog');
-  let lastFocus = null;
-
-  function getFocusable(root) {
-    return Array.from(
-      root.querySelectorAll(
-        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
+  function followPreviousProjectLink() {
+    if (location.hash === '#work') location.replace('/projects');
+    if (location.hash === '#syncflow') location.replace('/projects#syncflow');
   }
-
-  function openProjectModal(item) {
-    if (!modal || !modalDialog) return;
-    closeMenu();
-
-    const trigger = item.querySelector('.work-item__trigger');
-    const detail = item.querySelector('.work-item__detail');
-    if (!trigger || !detail) return;
-
-    lastFocus = document.activeElement;
-
-    modalMeta.textContent = trigger.querySelector('.work-item__meta')?.textContent?.trim() || '';
-    modalTitle.textContent = trigger.querySelector('.work-item__title')?.textContent?.trim() || '';
-    modalTeaser.textContent = trigger.querySelector('.work-item__teaser')?.textContent?.trim() || '';
-    modalBody.innerHTML = detail.innerHTML;
-
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-
-    const closeBtn = modal.querySelector('.project-modal__close');
-    (closeBtn || modalDialog).focus();
-  }
-
-  function closeProjectModal() {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (modalBody) modalBody.innerHTML = '';
-    if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus();
-    }
-    lastFocus = null;
-  }
-
-  document.querySelectorAll('[data-project]').forEach((item) => {
-    const trigger = item.querySelector('.work-item__trigger');
-    if (!trigger) return;
-    trigger.addEventListener('click', () => openProjectModal(item));
-  });
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target.closest('[data-modal-close]')) closeProjectModal();
-    });
-
-    modal.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab' || modal.hidden || !modalDialog) return;
-      const focusable = getFocusable(modalDialog);
-      if (!focusable.length) {
-        e.preventDefault();
-        modalDialog.focus();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (modal && !modal.hidden) {
-      closeProjectModal();
-      return;
-    }
-    closeMenu();
+  followPreviousProjectLink();
+  window.addEventListener('hashchange', followPreviousProjectLink);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
   });
 })();

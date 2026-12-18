@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Mohammad Al-Omari</title>
+  <meta name="description" content="Explore Mohammad Al-Omari’s backend services and web applications, with implementation notes and links to source code.">
+  <link rel="canonical" href="https://omari.vercel.app/projects">
+  <link rel="icon" href="/Images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="archive">
+<a class="skip-link" href="#main">Skip to projects</a>
+<header class="site-header">
+  <nav class="container nav" aria-label="Portfolio navigation">
+    <a class="nav__brand" href="/">Mohammad Al-Omari</a>
+    <a href="/">Back to portfolio</a>
+  </nav>
+</header>
+<main class="container projects" id="main">
+  <header class="archive-intro">
+    <h1 class="hero__name">Projects</h1>
+    <p>Backend services, integrations, and web applications I’ve built or helped design.</p>
+    <a class="btn btn--outline" href="https://github.com/0marii">View my GitHub profile</a>
+  </header>
+  <article class="case-study" id="syncflow" aria-labelledby="order-title">
+    <p class="project-stack">NestJS · TypeScript · TypeORM · SQLite</p>
+    <h2 class="section__title" id="order-title">SyncFlow Order API</h2>
+    <p>What happens when two customers try to buy the last unit? SyncFlow reserves stock and creates the order inside one database transaction. A conditional update checks the available quantity as it subtracts the reservation. If the order write fails, the reservation rolls back.</p>
+    <div class="case-result">
+      <h3>Two requests for the last unit</h3>
+      <p>In a local SQLite test with one API process and one unit available, two concurrent requests produced one confirmed order.</p>
+      <dl>
+        <div><dt>Confirmed order</dt><dd>201 Created</dd></div>
+        <div><dt>Insufficient stock</dt><dd>400 Bad Request</dd></div>
+        <div><dt>Final inventory</dt><dd>0 units</dd></div>
+      </dl>
+    </div>
+    <h3>After commit</h3>
+    <p>In a separate test, confirmation delivery failed and the order remained queryable. The API logs the failure, but still waits for delivery before responding and has no durable retry.</p>
+    <div class="project-links">
+      <a href="https://github.com/0marii/syncflow-order-api">View repository</a>
+      <a href="https://github.com/0marii/syncflow-order-api/blob/main/src/orders/orders.service.ts">Read the order transaction</a>
+      <a href="https://github.com/0marii/syncflow-order-api/blob/main/src/inventory/inventory.service.ts">Read the stock update</a>
+    </div>
+  </article>
+  <div class="project-pair">
+    <article id="lead-scanner">
+      <p class="project-stack">Next.js · TypeScript · OpenStreetMap</p>
+      <h2>Lead Scanner</h2>
+      <p>From a map selection to an exportable list of local businesses. Users can search within a radius or across several areas, then download results as CSV, JSON, or Excel.</p>
+      <p>The scan API limits request size and time spent waiting for the data provider. If a live search fails, the interface reports the failure and keeps demo data separate.</p>
+      <div class="project-links">
+        <a href="https://github.com/0marii/lead-scanner">View Lead Scanner repository</a>
+        <a href="https://github.com/0marii/lead-scanner/blob/main/app/api/scan/route.ts">Read the scan endpoint</a>
+        <a href="https://github.com/0marii/lead-scanner/blob/main/tests/e2e/scanner.spec.ts">See the browser tests</a>
+      </div>
+    </article>
+    <article id="smoking-cessation-clinic">
+      <p class="project-stack">ASP.NET Core · Angular · SQL Server</p>
+      <h2>Smoking Cessation Clinic</h2>
+      <p>I co-designed and developed this graduation project with three classmates at Jordan University of Science and Technology. Clinic staff publish available schedules, review appointment requests, and approve or reject bookings.</p>
+      <div class="project-links">
+        <a href="https://github.com/0marii/smoking_cessation_clinic_just">View clinic repository</a>
+        <a href="https://github.com/0marii/smoking_cessation_clinic_just/blob/main/API/Controllers/ClinicController.cs">Read the appointment workflow</a>
+      </div>
+    </article>
+  </div>
+  <section class="other-projects" aria-labelledby="more-title">
+    <h2 class="section__title" id="more-title">Other projects</h2>
+    <article>
+      <h3>Jira Integration API</h3>
+      <p>An Express endpoint receives Jira events at <code>POST /api/jira/webhook</code>. Node.js helpers look up projects, create issues, and update their status.</p>
+      <a href="https://github.com/0marii/Jira-Integration-API-with-Node.js">View Jira integration repository</a>
+    </article>
+    <article>
+      <h3>locked-in</h3>
+      <p>A browser-based focus timer that scores study sessions and saves their history in local storage.</p>
+      <div class="project-links"><a href="https://github.com/0marii/locked-in">View repository</a><a href="https://0marii.github.io/locked-in/">Try the timer</a></div>
+    </article>
+    <article>
+      <h3>TDEC Company Website</h3>
+      <p>I built a responsive marketing site for a Jordanian electromechanical services firm, organizing its services, team profiles, and contact information.</p>
+      <a href="/Images/TDEC-company.webp">View site screenshot</a>
+    </article>
+    <article>
+      <h3>Wordle Engine</h3>
+      <p>A browser word game with keyboard input, tile feedback, and dictionary validation.</p>
+      <div class="project-links"><a href="https://github.com/0marii/Wordle-game">View repository</a><a href="/games/wordle">Play the game</a></div>
+    </article>
+  </section>
+</main>
+<footer class="container archive-footer"><a href="/">Back to portfolio</a></footer>
+</body>
+</html>

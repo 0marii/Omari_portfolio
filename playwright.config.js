@@ -8,7 +8,8 @@ export default defineConfig({
     headless: true,
   },
   webServer: {
-    command: 'npx serve -p 4173',
+    command: 'node server.js',
+    env: { PORT: '4173' },
     port: 4173,
     reuseExistingServer: !process.env.CI,
   },
